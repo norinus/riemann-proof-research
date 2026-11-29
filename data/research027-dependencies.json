@@ -1,0 +1,95 @@
+{
+  "nodes": [
+    {
+      "id": "crt",
+      "deps": [],
+      "status": "classical",
+      "source": "Chinese remainder theorem"
+    },
+    {
+      "id": "integer_variance",
+      "deps": [],
+      "status": "classical",
+      "source": "finite power sums"
+    },
+    {
+      "id": "covariance",
+      "deps": [
+        "crt",
+        "integer_variance"
+      ],
+      "status": "human_proof"
+    },
+    {
+      "id": "quadratic_period_mean",
+      "deps": [
+        "covariance"
+      ],
+      "status": "human_proof"
+    },
+    {
+      "id": "periodic_prefix",
+      "deps": [],
+      "status": "elementary"
+    },
+    {
+      "id": "abel_summation",
+      "deps": [],
+      "status": "classical"
+    },
+    {
+      "id": "pairwise_tail_certificate",
+      "deps": [
+        "quadratic_period_mean",
+        "periodic_prefix",
+        "abel_summation"
+      ],
+      "status": "human_proof"
+    },
+    {
+      "id": "euclid_primes",
+      "deps": [],
+      "status": "classical"
+    },
+    {
+      "id": "period_mean_counterexample",
+      "deps": [
+        "euclid_primes",
+        "quadratic_period_mean"
+      ],
+      "status": "human_proof"
+    },
+    {
+      "id": "baez_duarte",
+      "deps": [],
+      "status": "published",
+      "source": "https://arxiv.org/abs/math/0202141"
+    },
+    {
+      "id": "uniform_weighted_decay",
+      "deps": [],
+      "status": "open"
+    },
+    {
+      "id": "rh_goal",
+      "deps": [
+        "baez_duarte",
+        "uniform_weighted_decay"
+      ],
+      "status": "open"
+    }
+  ],
+  "negative_examples": [
+    {
+      "premise": "period mean square tends to zero",
+      "invalid_conclusion": "weighted norm tends to zero",
+      "witness": "period_mean_counterexample"
+    },
+    {
+      "premise": "fixed coefficient tail error O(M^-2)",
+      "invalid_conclusion": "uniform coefficient-family decay",
+      "witness": "no uniform discrepancy bound established"
+    }
+  ],
+  "validation": "all 12 nodes visited; no missing dependency or cycle; labels not formal proofs or trained weights"
+}
