@@ -1,0 +1,137 @@
+{
+  "nodes": [
+    {
+      "id": "residue_basis",
+      "deps": [],
+      "status": "previous_human_proof",
+      "claim": "fractional part residue basis weighted residual norm",
+      "source": "research/026-residue-quadratic-certificates.md"
+    },
+    {
+      "id": "mobius_inversion",
+      "deps": [],
+      "status": "classical",
+      "claim": "divisor sum Mobius inversion",
+      "source": "https://dlmf.nist.gov/27.5"
+    },
+    {
+      "id": "finite_summation_by_parts",
+      "deps": [],
+      "status": "classical",
+      "claim": "finite summation by parts telescoping"
+    },
+    {
+      "id": "weighted_cauchy_schwarz",
+      "deps": [],
+      "status": "classical",
+      "claim": "weighted Cauchy Schwarz squared linear functional bound"
+    },
+    {
+      "id": "squarefree_count",
+      "deps": [],
+      "status": "human_proof",
+      "claim": "union bound square divisibility squarefree counting"
+    },
+    {
+      "id": "harmonic_bound",
+      "deps": [],
+      "status": "classical",
+      "claim": "harmonic sum bound by logarithm and integral"
+    },
+    {
+      "id": "residual_mobius_inverse",
+      "deps": [
+        "residue_basis",
+        "mobius_inversion"
+      ],
+      "status": "human_proof",
+      "claim": "recover each coefficient from residual differences by Mobius inversion"
+    },
+    {
+      "id": "signed_dual_identity",
+      "deps": [
+        "residual_mobius_inverse",
+        "finite_summation_by_parts"
+      ],
+      "status": "human_proof",
+      "claim": "signed dual coefficient functional equals finite weighted residual linear form"
+    },
+    {
+      "id": "finite_dual_certificate",
+      "deps": [
+        "signed_dual_identity",
+        "weighted_cauchy_schwarz"
+      ],
+      "status": "human_proof",
+      "claim": "coefficient budget lower bounds finite weighted square error"
+    },
+    {
+      "id": "uniform_mass_barrier",
+      "deps": [
+        "finite_dual_certificate",
+        "squarefree_count"
+      ],
+      "status": "human_proof",
+      "claim": "unweighted coefficient mass reciprocal error lower bound independent of dimension"
+    },
+    {
+      "id": "weighted_mass_barrier",
+      "deps": [
+        "finite_dual_certificate",
+        "squarefree_count",
+        "harmonic_bound"
+      ],
+      "status": "human_proof",
+      "claim": "harmonic weighted absolute coefficient mass diverges logarithmically"
+    },
+    {
+      "id": "bounded_mass_failure",
+      "deps": [
+        "uniform_mass_barrier",
+        "weighted_mass_barrier"
+      ],
+      "status": "human_proof",
+      "claim": "bounded coefficient mass cannot yield zero residual norm"
+    },
+    {
+      "id": "baez_duarte",
+      "deps": [],
+      "status": "published",
+      "claim": "integer dilation density criterion for Riemann hypothesis",
+      "source": "https://arxiv.org/abs/math/0202141"
+    },
+    {
+      "id": "uniform_upper_decay",
+      "deps": [],
+      "status": "open",
+      "claim": "construct admissible coefficient family with total weighted error tending to zero"
+    },
+    {
+      "id": "rh_goal",
+      "deps": [
+        "baez_duarte",
+        "uniform_upper_decay"
+      ],
+      "status": "open",
+      "claim": "independent proof of Riemann hypothesis"
+    }
+  ],
+  "negative_examples": [
+    {
+      "premise": "uniform bound on sum absolute coefficient values",
+      "invalid_conclusion": "residual norm can approach zero by increasing dimension",
+      "witness": "uniform_mass_barrier"
+    },
+    {
+      "premise": "uniform bound on sum absolute coefficients divided by index",
+      "invalid_conclusion": "residual norm can approach zero",
+      "witness": "weighted_mass_barrier"
+    },
+    {
+      "premise": "necessary mass grows with inverse error",
+      "invalid_conclusion": "sufficient for error to vanish",
+      "witness": "no upper decay proved"
+    }
+  ],
+  "validation": "Executed topological order, missing dependency and open-premise checks in JavaScript; 15 nodes passed. Curated labels only, not proof checker output."
+}
