@@ -1,0 +1,25 @@
+{
+  "nodes": [
+    {"id":"residues","deps":[],"status":"previous_human_proof","claim":"residue basis weighted square error and periodic mean square"},
+    {"id":"gcd_covariance","deps":["residues"],"status":"previous_human_proof","claim":"greatest common divisor covariance identity"},
+    {"id":"mobius","deps":[],"status":"classical","claim":"Mobius inversion over divisors and multiples","source":"https://dlmf.nist.gov/27.5"},
+    {"id":"jordan","deps":["mobius"],"status":"classical","claim":"Jordan totient divisor sum of squares and Euler totient divisor sum","source":"https://dlmf.nist.gov/27.2"},
+    {"id":"cauchy","deps":[],"status":"classical","claim":"Cauchy Schwarz inequality for finite sums"},
+    {"id":"harmonic","deps":[],"status":"classical","claim":"harmonic sum logarithmic bound and reciprocal square sum bound"},
+    {"id":"diagonal","deps":["gcd_covariance","jordan"],"status":"human_proof","claim":"diagonal periodic mean square as sum of Jordan weighted squares"},
+    {"id":"invertible","deps":["mobius"],"status":"human_proof","claim":"finite triangular multiple transform invertibility"},
+    {"id":"minimizer","deps":["diagonal","invertible"],"status":"human_proof","claim":"unique exact periodic minimum by completing squares"},
+    {"id":"linear_growth","deps":["jordan","cauchy","harmonic"],"status":"human_proof","claim":"linear growth of totient ratio sum via average Euler totient"},
+    {"id":"mass_bounds","deps":["minimizer","invertible","linear_growth","harmonic"],"status":"human_proof","claim":"bounded absolute coefficient mass and vanishing weighted coefficient mass"},
+    {"id":"weighted_limit","deps":["mass_bounds","residues"],"status":"human_proof","claim":"true weighted error tends to one for the exact periodic minimizer"},
+    {"id":"baez_duarte","deps":[],"status":"published","claim":"integer dilation density criterion for Riemann hypothesis","source":"https://arxiv.org/abs/math/0202141"},
+    {"id":"upper_decay","deps":[],"status":"open","claim":"construct actual weighted error upper bound tending to zero"},
+    {"id":"rh_goal","deps":["baez_duarte","upper_decay"],"status":"open","claim":"independent proof of Riemann hypothesis"}
+  ],
+  "train_goals":["gcd_covariance","jordan","diagonal","invertible","minimizer","linear_growth","mass_bounds"],
+  "holdout_goal":"weighted_limit",
+  "negative_examples":[
+    {"premise":"global periodic objective minimized exactly for every dimension","invalid_conclusion":"true weighted error tends to zero","witness":"weighted_limit"},
+    {"premise":"goal vector concatenated before a single linear scoring layer","invalid_conclusion":"ranking depends on goal when candidate graph fixed","witness":"additive score decomposition"}
+  ]
+}
