@@ -1,0 +1,149 @@
+{
+  "nodes": [
+    {
+      "id": "residues",
+      "deps": [],
+      "status": "previous_human_proof",
+      "claim": "Weighted residue error E and discrete residual"
+    },
+    {
+      "id": "mobius",
+      "deps": [],
+      "status": "classical",
+      "claim": "Mobius inversion over divisors",
+      "source": "https://dlmf.nist.gov/27.5"
+    },
+    {
+      "id": "positive_weights",
+      "deps": [],
+      "status": "classical",
+      "claim": "Positive diagonal weight and exact quadratic norm"
+    },
+    {
+      "id": "square_completion",
+      "deps": [],
+      "status": "classical",
+      "claim": "Completing squares and positive definite Gram matrix"
+    },
+    {
+      "id": "coefficient_recovery",
+      "deps": [
+        "residues",
+        "mobius"
+      ],
+      "status": "previous_human_proof",
+      "claim": "Recover each coefficient from residual differences"
+    },
+    {
+      "id": "missing_rows",
+      "deps": [
+        "coefficient_recovery"
+      ],
+      "status": "human_proof",
+      "claim": "Omitted index produces exact linear residual constraint with Mobius right hand side"
+    },
+    {
+      "id": "row_independence",
+      "deps": [
+        "missing_rows"
+      ],
+      "status": "human_proof",
+      "claim": "Distinct omitted rows have last nonzero coordinate equal to their index with coefficient one"
+    },
+    {
+      "id": "dual_gram",
+      "deps": [
+        "row_independence",
+        "positive_weights",
+        "square_completion"
+      ],
+      "status": "human_proof",
+      "claim": "Exact weighted minimum under missing row constraints"
+    },
+    {
+      "id": "prefix_realization",
+      "deps": [
+        "coefficient_recovery",
+        "missing_rows"
+      ],
+      "status": "human_proof",
+      "claim": "Realize arbitrary feasible finite residual by one allowed modulus above prefix"
+    },
+    {
+      "id": "squarefree_barrier",
+      "deps": [
+        "dual_gram",
+        "prefix_realization"
+      ],
+      "status": "human_proof",
+      "claim": "Missing squarefree gives strictly positive error bound and exact prefix obstruction"
+    },
+    {
+      "id": "prime_pair",
+      "deps": [
+        "missing_rows",
+        "positive_weights",
+        "square_completion"
+      ],
+      "status": "human_proof",
+      "claim": "Disjoint odd prime pairs give explicit relaxed minimum"
+    },
+    {
+      "id": "prefix_divergence",
+      "deps": [
+        "prefix_realization",
+        "residues"
+      ],
+      "status": "human_proof",
+      "claim": "Add balanced moduli L and 2L leaving prefix unchanged and forcing tail divergence"
+    },
+    {
+      "id": "baez_duarte",
+      "deps": [],
+      "status": "published",
+      "claim": "Integer dilation density criterion for Riemann hypothesis",
+      "source": "https://arxiv.org/abs/math/0202141"
+    },
+    {
+      "id": "upper_decay",
+      "deps": [],
+      "status": "open",
+      "claim": "Construct actual weighted error upper bound tending to zero"
+    },
+    {
+      "id": "rh_goal",
+      "deps": [
+        "baez_duarte",
+        "upper_decay"
+      ],
+      "status": "open",
+      "claim": "Independent proof of Riemann hypothesis"
+    }
+  ],
+  "train_goals": [
+    "missing_rows",
+    "row_independence",
+    "dual_gram",
+    "prefix_realization",
+    "squarefree_barrier",
+    "prime_pair"
+  ],
+  "holdout_goal": "prefix_divergence",
+  "negative_examples": [
+    {
+      "premise": "Only prime and prime power residue moduli are needed",
+      "invalid_conclusion": "arbitrarily small weighted error",
+      "witness": "missing squarefree 6, E >= 1/92"
+    },
+    {
+      "premise": "Every finite prefix can be fitted exactly",
+      "invalid_conclusion": "the chosen fits converge in weighted norm",
+      "witness": "balanced high moduli L and 2L force E >= L(L+1)"
+    },
+    {
+      "premise": "All squarefree moduli are allowed",
+      "invalid_conclusion": "RH follows from finite prefix solvability alone",
+      "witness": "no uniform tail bound follows"
+    }
+  ]
+}
