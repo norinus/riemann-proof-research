@@ -1,0 +1,130 @@
+{
+  "research": 31,
+  "source": "research/031-primorial-family-obstruction.md",
+  "nodes": [
+    {
+      "id": "residue",
+      "claim": "Finite residue energy E with weight 1/(n(n+1)); Research030",
+      "status": "definition",
+      "deps": []
+    },
+    {
+      "id": "primorial",
+      "claim": "Q is product of primes <= y, phi is product of (p-1), delta=phi/Q",
+      "status": "definition",
+      "deps": []
+    },
+    {
+      "id": "inclusion",
+      "claim": "C_Q(n)=sum_{d|Q} mu(d) floor(n/d) counts coprime positive integers",
+      "status": "established",
+      "deps": [
+        "primorial"
+      ]
+    },
+    {
+      "id": "family",
+      "claim": "Common scaling -a mu(d) on nontrivial divisors of Q and finite corrections at k>=Q",
+      "status": "definition",
+      "deps": [
+        "primorial",
+        "residue"
+      ]
+    },
+    {
+      "id": "affine",
+      "claim": "For n<Q residual equals 1-a C_Q(n)+t n",
+      "status": "human_proof",
+      "deps": [
+        "inclusion",
+        "family"
+      ]
+    },
+    {
+      "id": "density",
+      "claim": "Elementary log-product bound delta^12 ceil(y/6)^5 >= 3^-17; Q>y",
+      "status": "human_proof",
+      "deps": [
+        "primorial"
+      ]
+    },
+    {
+      "id": "prefix",
+      "claim": "On 1<=n<=y C_Q(n)=1 and complete square gives E>=V_y t^2, V_y~y",
+      "status": "human_proof",
+      "deps": [
+        "affine"
+      ]
+    },
+    {
+      "id": "half",
+      "claim": "Reflection gives C_Q(Q/2)=phi/2 and tail block mass 1/Q",
+      "status": "human_proof",
+      "deps": [
+        "inclusion",
+        "primorial"
+      ]
+    },
+    {
+      "id": "two_block",
+      "claim": "a^2 phi^2 <= 12(Q E+1+Q^2 E/V_y)",
+      "status": "human_proof",
+      "deps": [
+        "prefix",
+        "half",
+        "affine"
+      ]
+    },
+    {
+      "id": "optimal_failure",
+      "claim": "Infimum of full E over the primorial family tends to 1",
+      "status": "human_proof",
+      "deps": [
+        "two_block",
+        "density",
+        "prefix"
+      ]
+    },
+    {
+      "id": "corrected_failure",
+      "claim": "Exact prefix correction gives E >= (phi/2-1)^2/Q -> infinity",
+      "status": "human_proof",
+      "deps": [
+        "half",
+        "affine",
+        "density"
+      ]
+    },
+    {
+      "id": "criterion",
+      "claim": "Baez-Duarte integer dilation criterion; discrete reduction with c1 canceling affine slope",
+      "status": "established",
+      "deps": [
+        "residue"
+      ]
+    },
+    {
+      "id": "rh",
+      "claim": "Find unrestricted coefficients with E tending to 0 by an unconditional bound",
+      "status": "open",
+      "deps": [
+        "criterion",
+        "optimal_failure",
+        "corrected_failure"
+      ]
+    }
+  ],
+  "negative_examples": [
+    {
+      "candidate": "uniform primorial scaling with any finite corrections at moduli >= Q",
+      "reason": "optimal_failure",
+      "label": "rejected_family"
+    },
+    {
+      "candidate": "exact early residual fit via c_Q correction",
+      "reason": "corrected_failure",
+      "label": "rejected_sequence"
+    }
+  ],
+  "validation": "human derivations; no Lean compilation; labels are not formal certificates"
+}
