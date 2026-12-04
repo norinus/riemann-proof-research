@@ -1,0 +1,116 @@
+{
+  "research": 32,
+  "source": "research/032-fixed-degree-primorial-obstruction.md",
+  "nodes": [
+    {
+      "id": "energy",
+      "status": "definition",
+      "deps": [],
+      "claim": "E=sum r(n)^2/[n(n+1)] with finite residue coefficients"
+    },
+    {
+      "id": "family",
+      "status": "definition",
+      "deps": [
+        "energy"
+      ],
+      "claim": "c_d=-mu(d) P_y(d/Q) for divisors d>1 of primorial Q, deg P_y<=m fixed; arbitrary finite corrections at k>=Q"
+    },
+    {
+      "id": "dft",
+      "status": "human_proof",
+      "deps": [
+        "family"
+      ],
+      "claim": "Cyclic difference Fourier coefficient equals B+sum_{Q/d|l} c_d/d for 1<=l<Q, with base divisor coefficients only"
+    },
+    {
+      "id": "extract",
+      "status": "human_proof",
+      "deps": [
+        "dft",
+        "energy"
+      ],
+      "claim": "For p|Q prime and Q/p>1, |c_{Q/p}|^2<=100(QE+1/Q), by subtracting frequencies p and 1"
+    },
+    {
+      "id": "interpolate",
+      "status": "human_proof",
+      "deps": [
+        "extract"
+      ],
+      "claim": "At m+1 fixed distinct reciprocal primes, fixed Vandermonde inverse gives coefficient l1 norm O_m(sqrt Q) when E<=1"
+    },
+    {
+      "id": "density",
+      "status": "human_proof",
+      "deps": [
+        "family"
+      ],
+      "claim": "Research031 elementary delta sqrt y -> infinity; tau(Q)=O(Q^eps), 1/delta=O(Q^eps) by product estimates"
+    },
+    {
+      "id": "perturb",
+      "status": "human_proof",
+      "deps": [
+        "interpolate",
+        "density"
+      ],
+      "claim": "Nonconstant polynomial residue perturbation eta satisfies |eta(n)|<=A tau(Q) min(1,n/Q)"
+    },
+    {
+      "id": "prefix",
+      "status": "human_proof",
+      "deps": [
+        "perturb",
+        "density"
+      ],
+      "claim": "Weighted complete square for early block yields |t|=O(y^-1/2+A tau(Q)/Q)"
+    },
+    {
+      "id": "half",
+      "status": "human_proof",
+      "deps": [
+        "prefix",
+        "perturb",
+        "density"
+      ],
+      "claim": "Upper half reduced residue count >= phi/2 gives |a0|<=2(1+Q|t|+sqrt(QE)+A tau)/phi ->0"
+    },
+    {
+      "id": "obstruction",
+      "status": "human_proof",
+      "deps": [
+        "half",
+        "prefix",
+        "perturb"
+      ],
+      "claim": "Uniform fixed-prefix r(n)->1 for E<=1; inf E tends to 1 over fixed-degree family, including unbounded polynomial coefficients"
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [
+        "energy"
+      ],
+      "claim": "Baez-Duarte integer dilation criterion and discrete reduction in Research031"
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "criterion"
+      ],
+      "claim": "Unrestricted coefficients with E->0; no proof"
+    }
+  ],
+  "negative_examples": [
+    {
+      "candidate": "fixed-degree polynomial in d/Q multiplying -mu(d) on primorial divisors, with arbitrary finite corrections at k>=Q",
+      "label": "rejected_family",
+      "reason": "obstruction",
+      "scope": "degree bound fixed independently of y; no coefficient boundedness needed"
+    }
+  ],
+  "validation": "Topological and direct open-premise audit executed; human proof not Lean verified; no neural retraining."
+}
