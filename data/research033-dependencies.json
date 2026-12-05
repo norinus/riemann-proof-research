@@ -1,0 +1,23 @@
+{
+  "research": 33,
+  "source": "research/033-growing-degree-obstruction.md",
+  "nodes": [
+    {"id":"family","status":"definition","deps":[],"claim":"Research032 primorial divisor polynomial family with variable degree m(y) and finite corrections at k>=Q"},
+    {"id":"extraction","status":"human_proof","deps":["family"],"claim":"Research032 Fourier extraction |P(1/p)|^2<=100(QE+1/Q)"},
+    {"id":"lagrange","status":"human_proof","deps":["family"],"claim":"Sorted reciprocal primes: l1 coefficient norm of L_i equals p_i^m product(p_j+1)/product(|p_j-p_i|), bounded by [y(y+1)]^m/(i!(m-i)!)"},
+    {"id":"mass","status":"human_proof","deps":["extraction","lagrange"],"claim":"Polynomial coefficient l1 mass <=10 sqrt(QE+1/Q) L, L=[2y(y+1)]^m/m!"},
+    {"id":"density","status":"human_proof","deps":["family"],"claim":"Research031 delta sqrt(y)->infinity; tau(Q)/delta=Q^{o(1)}"},
+    {"id":"two_blocks","status":"human_proof","deps":["mass","density"],"claim":"Research032 weighted two-block bounds force a0,t and fixed-n perturbations to vanish if L tau/(delta sqrt Q)->0"},
+    {"id":"chebyshev","status":"established","deps":[],"claim":"Unconditional Chebyshev bounds log Q=Theta(y); AFP Chebyshev_Prime_Bounds"},
+    {"id":"growth","status":"human_proof","deps":["lagrange","chebyshev"],"claim":"For fixed 0<c<1/2 and m<=c log Q/log y, log L <=(c+o(1))log Q"},
+    {"id":"degree_obstruction","status":"human_proof","deps":["two_blocks","growth"],"claim":"Uniformly for degree <=c log Q/log y, inf E tends to 1; any sequence with E->0 needs liminf m log y/log Q>=1/2"},
+    {"id":"exact_threshold","status":"human_proof","deps":["mass","two_blocks"],"claim":"(2y)^(8m)<=Q implies L<=Q^(1/4), hence the asymptotic obstruction"},
+    {"id":"criterion","status":"established","deps":[],"claim":"Baez-Duarte integer dilation criterion and Research031 discrete reduction"},
+    {"id":"rh","status":"open","deps":["criterion"],"claim":"Unrestricted E->0 remains unproved"}
+  ],
+  "negative_examples": [
+    {"candidate":"primorial divisor -mu(d) P_y(d/Q) with degree eventually <=c log Q/log y for fixed c<1/2; arbitrary finite corrections at k>=Q","label":"rejected_family","reason":"degree_obstruction","scope":"asymptotic family only; not finite candidates, other variables, or arbitrary small moduli"}
+  ],
+  "unknown_examples": ["degree ratio >=1/2", "log(d)/log(Q) basis", "arbitrary corrections below Q"],
+  "validation":"Exact finite unit tests; human derivation; no Lean compile or neural retraining claimed. Scope-aware pre-ranking adapter only."
+}
