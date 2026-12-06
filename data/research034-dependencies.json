@@ -1,0 +1,124 @@
+{
+  "research": 34,
+  "source": "research/034-affine-log-primorial-obstruction.md",
+  "nodes": [
+    {
+      "id": "family",
+      "status": "definition",
+      "deps": [],
+      "claim": "Q primorial, c_d=-mu(d)(a+b log d), finite corrections k>=Q, weighted E"
+    },
+    {
+      "id": "mobius_log",
+      "status": "established",
+      "deps": [],
+      "claim": "mu*1=epsilon and (mu log)*1=-Lambda, by differentiating finite Dirichlet convolution"
+    },
+    {
+      "id": "euler_product",
+      "status": "human_proof",
+      "deps": [
+        "family"
+      ],
+      "claim": "S=delta(a-bH), H=sum log(p)/(p-1)"
+    },
+    {
+      "id": "boundary_identity",
+      "status": "human_proof",
+      "deps": [
+        "family",
+        "mobius_log",
+        "euler_product"
+      ],
+      "claim": "For 1<=n<min(2y,Q), r=1-a+tn+b psi(n)-sum_{y<p<=n}(a+b log p)"
+    },
+    {
+      "id": "bounded_parameters",
+      "status": "human_proof",
+      "deps": [
+        "boundary_identity"
+      ],
+      "claim": "E<=1 bounds a,b,t uniformly using r(1),r(2),r(3) and log(3/2)>0"
+    },
+    {
+      "id": "far_block",
+      "status": "human_proof",
+      "deps": [
+        "bounded_parameters",
+        "euler_product"
+      ],
+      "claim": "t-S=o(1/log y), using block [Q/2,Q) and tau(Q)=Q^o(1)"
+    },
+    {
+      "id": "pnt",
+      "status": "established",
+      "deps": [],
+      "claim": "Unconditional PNT psi(x)~x, pi(x)~x/log x, log Q~y; NIST DLMF 25.16"
+    },
+    {
+      "id": "mertens",
+      "status": "established",
+      "deps": [],
+      "claim": "delta log y->C=e^-gamma, H=log y+O(1), 1/2<C<1"
+    },
+    {
+      "id": "early_block",
+      "status": "human_proof",
+      "deps": [
+        "far_block",
+        "boundary_identity",
+        "pnt",
+        "mertens"
+      ],
+      "claim": "b=O(1/log y), (1-C)b log y+Ca=o(1), t+b=o(1/log y)"
+    },
+    {
+      "id": "prime_boundary",
+      "status": "human_proof",
+      "deps": [
+        "early_block",
+        "boundary_identity",
+        "pnt"
+      ],
+      "claim": "E<=1 implies a+b log y=o(1) from block [3y/2,7y/4]"
+    },
+    {
+      "id": "obstruction",
+      "status": "human_proof",
+      "deps": [
+        "prime_boundary",
+        "early_block",
+        "mertens"
+      ],
+      "claim": "a,b,t->0 uniformly for E<=1; inf E->1 for affine-log family"
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [],
+      "claim": "Baez-Duarte criterion with Research031 discrete reduction"
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "criterion"
+      ],
+      "claim": "Unrestricted E->0 remains unproved"
+    }
+  ],
+  "negative_examples": [
+    {
+      "candidate": "primorial divisor -mu(d) times degree <=1 polynomial in log(d)/log(Q), finite corrections k>=Q",
+      "label": "rejected_family",
+      "reason": "obstruction",
+      "scope": "eventual affine schedule only; no claim about higher degrees or arbitrary smaller moduli"
+    }
+  ],
+  "unknown_examples": [
+    "degree >=2 in log(d)/log(Q)",
+    "arbitrary corrections below Q",
+    "unrestricted RH"
+  ],
+  "validation": "Graph topological and open-dependency checks executed in JS; finite rational Python tests 3/3; human proof not independently refereed; no Lean compile or neural retraining."
+}
