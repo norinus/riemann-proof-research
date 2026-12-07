@@ -1,0 +1,132 @@
+{
+  "research": 35,
+  "source": "research/035-quadratic-log-boundary-moments.md",
+  "nodes": [
+    {
+      "id": "family",
+      "status": "definition",
+      "deps": [],
+      "claim": "Q=prod(p<=y), c_d=-mu(d)P(log d), degree<=2, arbitrary finite corrections k>=Q, E weighted residual"
+    },
+    {
+      "id": "convolution",
+      "status": "human_proof",
+      "deps": [],
+      "claim": "(mu log^2)*1=Lambda*Lambda-Lambda log; follows by divisor factorization or differentiation of convolution"
+    },
+    {
+      "id": "boundary",
+      "status": "human_proof",
+      "deps": [
+        "family",
+        "convolution"
+      ],
+      "claim": "For n<min(2y,Q), r=1-a+tn+b psi(n)-c T(n)-sum_{y<p<=n}P(log p)"
+    },
+    {
+      "id": "bounded",
+      "status": "human_proof",
+      "deps": [
+        "boundary"
+      ],
+      "claim": "Three prime jumps p=2,3,5 plus r(1) bound a,b,c,t uniformly for E<=1"
+    },
+    {
+      "id": "pnt_error",
+      "status": "established",
+      "deps": [],
+      "claim": "Unconditional classical PNT: psi(x)=x+O_A(x/log^A x), pi(x)=li(x)+O_A(x/log^A x) for every fixed A"
+    },
+    {
+      "id": "harmonic_lambda",
+      "status": "human_proof",
+      "deps": [
+        "pnt_error"
+      ],
+      "claim": "Partial summation yields sum_{n<=x}Lambda(n)/n=log x+kappa+O_A(log^-A x)"
+    },
+    {
+      "id": "T_asymptotic",
+      "status": "human_proof",
+      "deps": [
+        "convolution",
+        "pnt_error",
+        "harmonic_lambda"
+      ],
+      "claim": "Dirichlet hyperbola and partial summation yield T(x)=2 kappa x+O_A(x/log^A x)"
+    },
+    {
+      "id": "early_block",
+      "status": "human_proof",
+      "deps": [
+        "boundary",
+        "bounded",
+        "T_asymptotic",
+        "pnt_error"
+      ],
+      "claim": "t+b-2 kappa c=O_A(log^-A y) using a low-residual point in [y/2,y]"
+    },
+    {
+      "id": "three_blocks",
+      "status": "human_proof",
+      "deps": [
+        "early_block",
+        "boundary",
+        "pnt_error"
+      ],
+      "claim": "Three separated low-residual points above y give uniformly small integrals of shifted polynomial"
+    },
+    {
+      "id": "moment_matrix",
+      "status": "human_proof",
+      "deps": [],
+      "claim": "Three ordered intervals give positive Vandermonde moment determinant and uniform inverse on compact endpoint sets"
+    },
+    {
+      "id": "decay",
+      "status": "human_proof",
+      "deps": [
+        "three_blocks",
+        "moment_matrix"
+      ],
+      "claim": "a,b,c,t=O_A(log^-A y) for every fixed A when E<=1"
+    },
+    {
+      "id": "obstruction",
+      "status": "human_proof",
+      "deps": [
+        "decay",
+        "boundary"
+      ],
+      "claim": "Infimum of E over eventual degree<=2 log primorial family tends to 1"
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [],
+      "claim": "Baez-Duarte integer dilation criterion and Research031 discrete reduction"
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "criterion"
+      ],
+      "claim": "Unrestricted E->0 is not proved"
+    }
+  ],
+  "negative_examples": [
+    {
+      "candidate": "primorial_divisors, -mu times degree <=2 polynomial in log(d)/log(Q), finite corrections k>=Q",
+      "label": "human_proof_obstruction_pending_formal_review",
+      "reason": "obstruction",
+      "scope": "eventual degree <=2; not a verdict on finite samples or higher degrees"
+    }
+  ],
+  "unknown_examples": [
+    "degree >=3",
+    "arbitrary smaller correction moduli",
+    "unrestricted RH"
+  ],
+  "validation": "Graph unique ID, dependency existence, cycle and open dependency checks executed; finite exact Python tests 4/4; analytic proof not independently refereed; Lean uncompiled; no neural training."
+}
