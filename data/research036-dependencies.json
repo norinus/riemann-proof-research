@@ -1,0 +1,138 @@
+{
+  "research": 36,
+  "source": "research/036-fixed-degree-log-obstruction.md",
+  "nodes": [
+    {
+      "id": "family",
+      "status": "definition",
+      "deps": [],
+      "claim": "Fixed m, primorial divisors, -mu P(log d), finite corrections k>=Q."
+    },
+    {
+      "id": "mertens",
+      "status": "established",
+      "deps": [],
+      "claim": "Unconditional M(x)=O_A(x/log^A x) for every fixed A.",
+      "source": "https://doi.org/10.1017/S0004972725000188"
+    },
+    {
+      "id": "pnt",
+      "status": "established",
+      "deps": [],
+      "claim": "Unconditional prime counting with arbitrary inverse log error.",
+      "source": "https://doi.org/10.1016/j.jmaa.2023.127460"
+    },
+    {
+      "id": "weighted_mobius",
+      "status": "human_proof",
+      "deps": [
+        "mertens"
+      ],
+      "claim": "Fixed log powers preserve arbitrary inverse log decay by partial summation."
+    },
+    {
+      "id": "hyperbola",
+      "status": "human_proof",
+      "deps": [],
+      "claim": "Exact rectangular partition at floor sqrt x."
+    },
+    {
+      "id": "Tj",
+      "status": "human_proof",
+      "deps": [
+        "weighted_mobius",
+        "hyperbola"
+      ],
+      "claim": "T_j(x)=C_j x+O_{j,A}(x/log^A x)."
+    },
+    {
+      "id": "boundary",
+      "status": "human_proof",
+      "deps": [
+        "family"
+      ],
+      "claim": "r=1+tn-sum a_j T_j(n)-B(n) for n<min(2y,Q)."
+    },
+    {
+      "id": "bounded",
+      "status": "human_proof",
+      "deps": [
+        "boundary"
+      ],
+      "claim": "Fixed distinct prime jumps bound t,a_1,...,a_m; r(1) bounds a_0."
+    },
+    {
+      "id": "early",
+      "status": "human_proof",
+      "deps": [
+        "bounded",
+        "Tj",
+        "boundary"
+      ],
+      "claim": "Early low-residual point removes drift t-sum a_j C_j."
+    },
+    {
+      "id": "moments",
+      "status": "human_proof",
+      "deps": [
+        "early",
+        "pnt",
+        "boundary"
+      ],
+      "claim": "m+1 separated boundary blocks give small cumulative moments."
+    },
+    {
+      "id": "invertibility",
+      "status": "human_proof",
+      "deps": [],
+      "claim": "Ordered positive interval Vandermonde integral gives uniform invertibility for fixed m."
+    },
+    {
+      "id": "decay",
+      "status": "human_proof",
+      "deps": [
+        "moments",
+        "invertibility",
+        "early"
+      ],
+      "claim": "Every coefficient and t decay faster than each fixed inverse log power when E<=1."
+    },
+    {
+      "id": "obstruction",
+      "status": "human_proof",
+      "deps": [
+        "decay",
+        "boundary"
+      ],
+      "claim": "Infimum E tends to 1 for each fixed m."
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [],
+      "claim": "Baez-Duarte integer dilation criterion; discrete reduction in Research031."
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "criterion"
+      ],
+      "claim": "Unrestricted E->0 remains unproved."
+    }
+  ],
+  "negative_examples": [
+    {
+      "candidate": "primorial divisors, -mu times eventual bounded-degree polynomial in log(d)/log(Q), finite corrections k>=Q",
+      "label": "human_proof_obstruction_pending_formal_review",
+      "reason": "obstruction"
+    }
+  ],
+  "unknown_examples": [
+    "degree growing with y",
+    "nonpolynomial boundary weights",
+    "arbitrary corrections below Q",
+    "unrestricted RH"
+  ],
+  "validation": "Exact finite JS BigInt checks executed; no neural training, no Lean compile, no independent analytic review."
+}
