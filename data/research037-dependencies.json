@@ -1,0 +1,132 @@
+{
+  "research": 37,
+  "source": "research/037-adjacent-modulus-certified-descent.md",
+  "nodes": [
+    {
+      "id": "residue_space",
+      "status": "definition",
+      "deps": [],
+      "claim": "Finite real coefficients, f_k(n)=(n mod k)/k, w_n=1/[n(n+1)], E=sum w_n r(n)^2."
+    },
+    {
+      "id": "adjacent",
+      "status": "human_proof",
+      "deps": [
+        "residue_space"
+      ],
+      "claim": "h_k=f_k-(k+1)/k*f_(k+1), h_k(n)=0 for n<k, h_k(k)=-1, |h_k|<=1."
+    },
+    {
+      "id": "span",
+      "status": "human_proof",
+      "deps": [
+        "adjacent"
+      ],
+      "claim": "f_2 and all h_k span the same finite space as all f_k, via f_(k+1)=k/(k+1)*(f_k-h_k)."
+    },
+    {
+      "id": "block",
+      "status": "human_proof",
+      "deps": [
+        "adjacent"
+      ],
+      "claim": "For n=qk+s, 1<=q<=k, 0<=s<k, h numerator=q-k-1 if s<q else q."
+    },
+    {
+      "id": "norm",
+      "status": "human_proof",
+      "deps": [
+        "block"
+      ],
+      "claim": "(H_k-2+2H_k/k)/(k+1)^2 <= D_k <= (H_k+2)/k^2, D_k~log(k)/k^2."
+    },
+    {
+      "id": "cross",
+      "status": "human_proof",
+      "deps": [
+        "adjacent",
+        "residue_space"
+      ],
+      "claim": "B=sum w_n r(n)h_k(n); finite tail absolute <= R/(M+1) for |r|<=R. D tail <=1/(M+1)."
+    },
+    {
+      "id": "quadratic",
+      "status": "human_proof",
+      "deps": [
+        "cross"
+      ],
+      "claim": "E(r-th)=E(r)-2t B+t^2 D."
+    },
+    {
+      "id": "step",
+      "status": "human_proof",
+      "deps": [
+        "norm",
+        "cross",
+        "quadratic"
+      ],
+      "claim": "If b>0 is a certified lower bound for |B| and U is an upper bound for D, t=sign(B)*b/U guarantees E decrease >=b^2/U."
+    },
+    {
+      "id": "finite_certificate",
+      "status": "executed_finite_check",
+      "deps": [
+        "step"
+      ],
+      "claim": "Six exact outward-rounded certificates for r=1-2f_2; independently bounded energy changes are negative."
+    },
+    {
+      "id": "forced_pivot_failure",
+      "status": "executed_finite_certificate",
+      "deps": [
+        "quadratic",
+        "cross"
+      ],
+      "claim": "r=1-2f_2, k=10, t=-1 preserves n<10 and zeros n=10 yet raises E; exact integer outward enclosure is positive."
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [],
+      "claim": "Báez-Duarte criterion and discrete reduction in Research031.",
+      "source": "https://arxiv.org/abs/math/0202141"
+    },
+    {
+      "id": "global_rate",
+      "status": "open",
+      "deps": [
+        "step",
+        "span"
+      ],
+      "claim": "Construct an unrestricted sequence of certified updates with E->0; total guaranteed descent must reach initial E."
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "global_rate",
+        "criterion"
+      ],
+      "claim": "Independent RH proof incomplete."
+    }
+  ],
+  "training_examples": [
+    {
+      "candidate": "adjacent k=10, r=1-2f_2, t=-1",
+      "label": "certified_negative_energy_change_policy",
+      "meaning": "Reject forced-pivot policy as universally decreasing; energy increases",
+      "reason": "forced_pivot_failure"
+    },
+    {
+      "candidate": "adjacent k=10, r=1-2f_2, t from exact interval step",
+      "label": "certified_local_descent_not_global_proof",
+      "reason": "finite_certificate"
+    }
+  ],
+  "unknown_examples": [
+    "global convergence to zero",
+    "neural ranking generalization",
+    "formal analytic verification"
+  ],
+  "validation": "Graph checks executed; six local descent cases and one failure certified with outward BigInt intervals. No neural retraining; Lean uncompiled."
+}
