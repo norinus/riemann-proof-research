@@ -25,6 +25,15 @@
       "claim": "f_2 and all h_k span the same finite space as all f_k, via f_(k+1)=k/(k+1)*(f_k-h_k)."
     },
     {
+      "id": "anchored_space",
+      "status": "human_proof",
+      "deps": [
+        "span",
+        "adjacent"
+      ],
+      "claim": "The infimum over residuals with r(1)=0 equals zero iff the unrestricted infimum equals zero: adjust by 2r(1)f_2 and use |r(1)|<=sqrt(2E). The anchored affine space is 2f_2+span(h_k)."
+    },
+    {
       "id": "block",
       "status": "human_proof",
       "deps": [
@@ -96,7 +105,7 @@
       "status": "open",
       "deps": [
         "step",
-        "span"
+        "anchored_space"
       ],
       "claim": "Construct an unrestricted sequence of certified updates with E->0; total guaranteed descent must reach initial E."
     },
@@ -113,7 +122,7 @@
   "training_examples": [
     {
       "candidate": "adjacent k=10, r=1-2f_2, t=-1",
-      "label": "certified_negative_energy_change_policy",
+      "label": "certified_counterexample_to_forced_pivot_descent",
       "meaning": "Reject forced-pivot policy as universally decreasing; energy increases",
       "reason": "forced_pivot_failure"
     },
