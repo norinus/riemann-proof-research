@@ -1,0 +1,145 @@
+{
+  "research": 38,
+  "nodes": [
+    {
+      "id": "space",
+      "status": "definition",
+      "deps": [],
+      "claim": "Weighted ell2, anchored r0 and adjacent h_k."
+    },
+    {
+      "id": "inverse",
+      "status": "human_proof",
+      "deps": [
+        "space"
+      ],
+      "claim": "Exact triangular Mobius inverse t_k from v(1..k)."
+    },
+    {
+      "id": "coercivity",
+      "status": "human_proof",
+      "deps": [
+        "inverse"
+      ],
+      "claim": "sum D_k t_k^2 <= C_N E_N(v), C_N=15N(N+1)(H_N+2)."
+    },
+    {
+      "id": "finite_projection",
+      "status": "established",
+      "deps": [
+        "space"
+      ],
+      "claim": "Orthogonal projection onto finite span."
+    },
+    {
+      "id": "finite_rate",
+      "status": "human_proof",
+      "deps": [
+        "coercivity",
+        "finite_projection"
+      ],
+      "claim": "Half-weak step contracts gap E-d_N^2 by factor 1-1/[2(N-1)C_N]."
+    },
+    {
+      "id": "descent037",
+      "status": "human_proof",
+      "deps": [
+        "space"
+      ],
+      "claim": "Outward interval step decreases E by at least e^2/U >= a^2."
+    },
+    {
+      "id": "tail",
+      "status": "human_proof",
+      "deps": [
+        "space"
+      ],
+      "claim": "Normalized correlation squared <=R^2/k."
+    },
+    {
+      "id": "weak_selector",
+      "status": "human_proof",
+      "deps": [
+        "tail",
+        "descent037"
+      ],
+      "claim": "Finite upper scores plus index tail certify half-weak choice; arbitrary precision needed for completeness."
+    },
+    {
+      "id": "global_distance",
+      "status": "human_proof",
+      "deps": [
+        "weak_selector",
+        "finite_projection"
+      ],
+      "claim": "Any infinite successful weak greedy sequence converges to squared distance d^2, not necessarily zero."
+    },
+    {
+      "id": "finite_tests",
+      "status": "executed_finite_certificate",
+      "deps": [
+        "inverse",
+        "coercivity",
+        "weak_selector"
+      ],
+      "claim": "765 inversions, 85 Gram bounds, 4 sequential infinite decrease certificates, one global choice and one unresolved budget."
+    },
+    {
+      "id": "adaptive_precision",
+      "status": "open",
+      "deps": [
+        "weak_selector"
+      ],
+      "claim": "Implement arbitrary precision search; no claim of termination at q=0."
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [
+        "space"
+      ],
+      "claim": "Baez-Duarte with Research031/037 discrete anchored reduction."
+    },
+    {
+      "id": "zero_distance",
+      "status": "open",
+      "deps": [
+        "global_distance"
+      ],
+      "claim": "Unconditional d_N^2 ->0 remains unproved."
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "criterion",
+        "zero_distance"
+      ],
+      "claim": "Independent RH proof incomplete."
+    }
+  ],
+  "training_examples": [
+    {
+      "label": "certified_global_weak_choice",
+      "reason": "finite_tests",
+      "candidate": "r0 K=12 M=4096 k=2"
+    },
+    {
+      "label": "insufficient_budget_not_stationarity",
+      "reason": "finite_tests",
+      "candidate": "r0 K=2 M=1"
+    },
+    {
+      "label": "reject_nonzero_distance_conflation",
+      "reason": "global_distance",
+      "candidate": "greedy convergence implies RH"
+    }
+  ],
+  "unknown_examples": [
+    "zero_distance",
+    "adaptive_precision",
+    "neural generalization",
+    "Lean verification"
+  ],
+  "validation": "Graph uniqueness, cycles, missing dependencies, direct open-premise leakage checked."
+}
