@@ -1,0 +1,432 @@
+{
+  "research": 39,
+  "source_blob": "33f8f19067884e7dfbaff919a14838dae9e5772c",
+  "nodes": [
+    {
+      "id": "space",
+      "status": "definition",
+      "deps": [],
+      "claim": "Anchored weighted ell2, adjacent h_k, d_N^2 finite-space optimum."
+    },
+    {
+      "id": "inverse038",
+      "status": "human_proof",
+      "deps": [
+        "space"
+      ],
+      "claim": "Finite triangular Mobius inverse u_k=-sum_d b_kd Delta v(d)."
+    },
+    {
+      "id": "dual",
+      "status": "human_proof",
+      "deps": [
+        "inverse038"
+      ],
+      "claim": "Exact dual gradient L_j=sum_k delta_k (b_k,j+1-b_k,j); Cauchy-Schwarz gives squared dual norm J=sum j(j+1)L_j^2."
+    },
+    {
+      "id": "square",
+      "status": "human_proof",
+      "deps": [
+        "dual"
+      ],
+      "claim": "Completing square gives prefix energy P-J <= d_N^2; omitted tail is nonnegative."
+    },
+    {
+      "id": "period027",
+      "status": "human_proof",
+      "deps": [
+        "space"
+      ],
+      "claim": "Pairwise periodic centered sums and Abel summation bound actual infinite tail."
+    },
+    {
+      "id": "rounding",
+      "status": "human_proof",
+      "deps": [
+        "space"
+      ],
+      "claim": "Arbitrary dyadic-grid outward rounding encloses prefix energy and correlations."
+    },
+    {
+      "id": "bracket",
+      "status": "human_proof",
+      "deps": [
+        "square",
+        "period027",
+        "rounding"
+      ],
+      "claim": "Rigorous two-sided finite distance interval from rational trial and interval dual norm."
+    },
+    {
+      "id": "fixedN",
+      "status": "human_proof",
+      "deps": [
+        "bracket"
+      ],
+      "claim": "For fixed N, rational trials near finite-prefix minimizers and increasing cutoff/precision allow interval width arbitrarily small."
+    },
+    {
+      "id": "heuristic",
+      "status": "heuristic",
+      "deps": [
+        "space"
+      ],
+      "claim": "Floating point prefix least squares only proposes coefficients; no proof authority."
+    },
+    {
+      "id": "tests039",
+      "status": "executed_finite_certificate",
+      "deps": [
+        "bracket",
+        "heuristic"
+      ],
+      "claim": "66 inverse checks, 6 precision/cutoff checks, 11 perturbed-prefix checks, 3 full-period comparisons, 4 finite-space brackets; remote JS body replay."
+    },
+    {
+      "id": "criterion",
+      "status": "established",
+      "deps": [
+        "space"
+      ],
+      "claim": "Baez-Duarte 2002 with discrete anchored reduction in Research031/037."
+    },
+    {
+      "id": "zero_distance",
+      "status": "open",
+      "deps": [
+        "bracket"
+      ],
+      "claim": "Unconditional uniform constructive upper h(N) tending to zero remains unknown."
+    },
+    {
+      "id": "adaptive_global_selector",
+      "status": "open",
+      "deps": [
+        "rounding"
+      ],
+      "claim": "Research038 global weak-greedy selector is still fixed-grid; new bracket has adjustable precision, not global selector integration."
+    },
+    {
+      "id": "formal",
+      "status": "open",
+      "deps": [
+        "bracket"
+      ],
+      "claim": "Lean/Mathlib full verification and formal axiom audit not executed."
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": [
+        "criterion",
+        "zero_distance",
+        "formal"
+      ],
+      "claim": "Independent RH proof incomplete."
+    }
+  ],
+  "results": {
+    "inversions": 66,
+    "precision": 6,
+    "perturb": 11,
+    "fullPeriodChecks": 3,
+    "rows": [
+      {
+        "N": 4,
+        "M": 2048,
+        "lower": "0.037959253993",
+        "upper": "0.038051591844",
+        "trialEnergyLower": "0.038050691471",
+        "penaltyUpper": "0.000000000001",
+        "tailWidthUpper": "0.000000900373",
+        "components": 10,
+        "coefficients": [
+          [
+            "-4397951881",
+            "4294967296"
+          ],
+          [
+            "-1356776933",
+            "2147483648"
+          ],
+          [
+            "-637782457",
+            "1073741824"
+          ]
+        ]
+      },
+      {
+        "N": 8,
+        "M": 4096,
+        "lower": "0.025484579130",
+        "upper": "0.025526642553",
+        "trialEnergyLower": "0.025526068325",
+        "penaltyUpper": "0.000000000001",
+        "tailWidthUpper": "0.000000574228",
+        "components": 36,
+        "coefficients": [
+          [
+            "-4300899283",
+            "4294967296"
+          ],
+          [
+            "-2407477933",
+            "4294967296"
+          ],
+          [
+            "-2577622087",
+            "4294967296"
+          ],
+          [
+            "-148005501",
+            "2147483648"
+          ],
+          [
+            "-1201317353",
+            "2147483648"
+          ],
+          [
+            "-304746827",
+            "4294967296"
+          ],
+          [
+            "-124868437",
+            "2147483648"
+          ]
+        ]
+      },
+      {
+        "N": 16,
+        "M": 8192,
+        "lower": "0.017926290789",
+        "upper": "0.017948965515",
+        "trialEnergyLower": "0.017948203858",
+        "penaltyUpper": "0.000000000001",
+        "tailWidthUpper": "0.000000761657",
+        "components": 136,
+        "coefficients": [
+          [
+            "-2133394557",
+            "2147483648"
+          ],
+          [
+            "-291484959",
+            "536870912"
+          ],
+          [
+            "-2697444417",
+            "4294967296"
+          ],
+          [
+            "11205265",
+            "1073741824"
+          ],
+          [
+            "-2527284063",
+            "4294967296"
+          ],
+          [
+            "-169923235",
+            "4294967296"
+          ],
+          [
+            "-71271817",
+            "2147483648"
+          ],
+          [
+            "62902027",
+            "4294967296"
+          ],
+          [
+            "-1886823137",
+            "4294967296"
+          ],
+          [
+            "-200471049",
+            "4294967296"
+          ],
+          [
+            "-343631093",
+            "4294967296"
+          ],
+          [
+            "732761609",
+            "2147483648"
+          ],
+          [
+            "-18720417",
+            "2147483648"
+          ],
+          [
+            "-43166427",
+            "134217728"
+          ],
+          [
+            "-1374052971",
+            "4294967296"
+          ]
+        ]
+      },
+      {
+        "N": 32,
+        "M": 8192,
+        "lower": "0.014043601697",
+        "upper": "0.014074911376",
+        "trialEnergyLower": "0.014070361198",
+        "penaltyUpper": "0.000000000001",
+        "tailWidthUpper": "0.000004550177",
+        "components": 528,
+        "coefficients": [
+          [
+            "-2142710699",
+            "2147483648"
+          ],
+          [
+            "-2304784029",
+            "4294967296"
+          ],
+          [
+            "-680661933",
+            "1073741824"
+          ],
+          [
+            "84474639",
+            "2147483648"
+          ],
+          [
+            "-1336759819",
+            "2147483648"
+          ],
+          [
+            "-11999669",
+            "536870912"
+          ],
+          [
+            "-22230571",
+            "1073741824"
+          ],
+          [
+            "129896887",
+            "4294967296"
+          ],
+          [
+            "-2480911463",
+            "4294967296"
+          ],
+          [
+            "20464859",
+            "4294967296"
+          ],
+          [
+            "-198070067",
+            "2147483648"
+          ],
+          [
+            "1890935101",
+            "4294967296"
+          ],
+          [
+            "437198809",
+            "4294967296"
+          ],
+          [
+            "-496875441",
+            "1073741824"
+          ],
+          [
+            "-1699562823",
+            "4294967296"
+          ],
+          [
+            "-161353039",
+            "4294967296"
+          ],
+          [
+            "-130864227",
+            "2147483648"
+          ],
+          [
+            "1198959083",
+            "4294967296"
+          ],
+          [
+            "1311457191",
+            "4294967296"
+          ],
+          [
+            "62217227",
+            "2147483648"
+          ],
+          [
+            "-342356331",
+            "1073741824"
+          ],
+          [
+            "40865335",
+            "4294967296"
+          ],
+          [
+            "175256607",
+            "2147483648"
+          ],
+          [
+            "385581007",
+            "4294967296"
+          ],
+          [
+            "-1235312027",
+            "4294967296"
+          ],
+          [
+            "-1171911535",
+            "4294967296"
+          ],
+          [
+            "-1860677869",
+            "4294967296"
+          ],
+          [
+            "-181567877",
+            "1073741824"
+          ],
+          [
+            "20129029",
+            "67108864"
+          ],
+          [
+            "1266963683",
+            "2147483648"
+          ],
+          [
+            "265429937",
+            "536870912"
+          ]
+        ]
+      }
+    ]
+  },
+  "training_examples": [
+    {
+      "label": "certified_finite_distance_upper",
+      "reason": "tests039",
+      "candidate": "N=32 rational trial plus infinite tail upper"
+    },
+    {
+      "label": "reject_finite_lower_as_global_lower",
+      "reason": "bracket",
+      "candidate": "d_N^2 lower bound is a lower bound for d_infty^2"
+    },
+    {
+      "label": "reject_finite_decrease_as_RH",
+      "reason": "zero_distance",
+      "candidate": "Four shrinking finite brackets prove d_N^2 -> 0"
+    },
+    {
+      "label": "heuristic_requires_exact_certificate",
+      "reason": "heuristic",
+      "candidate": "Floating point normal equations alone certify finite optimal error"
+    }
+  ],
+  "validation": "DAG topological order, uniqueness, missing dependency, and transitive open-premise leakage checked by induction. No model retraining."
+}
