@@ -61,7 +61,14 @@ function research041(){
   function prime(n){if(n<2)return false;for(let d=2;d*d<=n;d++)if(n%d===0)return false;return true}
   function primeLower(N,limit){let s=Z,count=0;for(let p=N+2;p<=limit;p++)if(prime(p)){s=add(s,F(1n,2n*BigInt(p)**2n));count++}return {s,count}}
   function cert(x,M){
-    const N=x.length+1,P=energy(n=>residual(x,n),1,M),T=tail(x,M),alpha=F(C(N),BigInt(M+1)),gap=mul(alpha,T[1]),EL=add(P,T[0]),EU=add(P,T[1]),pr=primeLower(N,2*M);
+    const N=x.length+1;
+    check(Number.isSafeInteger(M)&&N>=2&&M>=N+1,"M>=N+1");
+    // The gap theorem is restricted to exact prefix stationary candidates.
+    for(let k=2;k<=N;k++){
+      let g=Z;for(let n=1;n<=M;n++)g=add(g,mul(w(n),mul(residual(x,n),F(m(k,n)))));
+      check(cmp(g,Z)===0,"nonstationary prefix: no certificate");
+    }
+    const P=energy(n=>residual(x,n),1,M),T=tail(x,M),alpha=F(C(N),BigInt(M+1)),gap=mul(alpha,T[1]),EL=add(P,T[0]),EU=add(P,T[1]),pr=primeLower(N,2*M);
     return {P,T,EL,EU,gap,lower:max(pr.s,max(P,sub(EL,gap))),upper:EU};
   }
   const floor=(a,b)=>a>=0n?a/b:-((-a+b-1n)/b);
@@ -81,8 +88,8 @@ function research041(){
     }
     for(const [N,M] of [[2,32],[3,64],[4,64],[4,256],[6,128],[8,256]]){
       const a=solve(N,M),x=a.x;normalChecks+=a.normalChecks;bareissDivisions+=a.divisions;
-      const c=cert(x,M),b=cert(x,M+17),exact=energy(n=>residual(x,n),M+1,M+17);
-      check(cmp(c.T[0],add(exact,b.T[1]))<=0&&cmp(add(exact,b.T[0]),c.T[1])<=0,"tail phase overlap");tailChecks++;
+      const c=cert(x,M),b=tail(x,M+17),exact=energy(n=>residual(x,n),M+1,M+17);
+      check(cmp(c.T[0],add(exact,b[1]))<=0&&cmp(add(exact,b[0]),c.T[1])<=0,"tail phase overlap");tailChecks++;
       for(let i=0;i<x.length;i++){
         const delta=F(1n,11n),y=x.map((v,j)=>j===i?add(v,delta):v);
         const py=energy(n=>residual(y,n),1,M),dv=energy(n=>mul(delta,F(m(i+2,n))),1,M);
@@ -95,11 +102,16 @@ function research041(){
       rows.push({N,M,prefix:decimal(c.P),tailUpper:decimal(c.T[1],true),lower:decimal(c.lower),upper:decimal(c.upper,true),adaptiveGap:decimal(c.gap,true),normalChecks:a.normalChecks,integerDivisions:a.divisions,maxIntermediateBits:a.maxBits,x:x.map(a=>a.map(String))});
     }
     // Explicit failure: exact prefix zero does not imply full error zero.
-    const x=solve(2,3).x;
+    const x=[F(-1n,2n)];
+    check([1,2].every(n=>cmp(residual(x,n),Z)===0),"perfect prefix counterexample");
+    check(cmp(residual(x,3),F(1n,2n))===0,"nonzero next residual");
+    let rejected=false;
+    try{cert(x,32)}catch(e){rejected=String(e).includes("nonstationary prefix")}
+    check(rejected,"nonstationary candidate must be rejected");
     // General prime-pair obstruction applies even when a prefix can be interpolated.
     const pr=primeLower(8,100);
     check(cmp(pr.s,Z)>0,"positive finite prime lower");
-    return {inverseChecks,budgetChecks,primeChecks,normalChecks,bareissDivisions,tailChecks,perturbChecks,primeLowerN8to100:decimal(pr.s),rows};
+    return {inverseChecks,budgetChecks,primeChecks,normalChecks,bareissDivisions,tailChecks,perturbChecks,nonstationaryRejected:rejected,primeLowerN8to100:decimal(pr.s),rows};
   }
   return {solve,cert,selfTest};
 }
