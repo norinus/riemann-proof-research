@@ -1,0 +1,337 @@
+{
+  "research": 42,
+  "base_head": "66f9ebe2615891ef969c48677e0dc926ac7709de",
+  "source_blobs": {
+    "variance": "0fef612169a8ec3c1436b4b9a408633cd39ed5f8",
+    "mean_square": "57c8613107807dd3f227301b794726f1b9880e5e"
+  },
+  "remote_function_replay": true,
+  "graph": [
+    {
+      "id": "crt",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "mobius_inversion",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "euler_product",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "cauchy_schwarz",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "abel_summation",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "jordan_divisor_sum",
+      "status": "reference",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "period_covariance",
+      "status": "draft",
+      "depends": [
+        "crt"
+      ]
+    },
+    {
+      "id": "period_variance_identity",
+      "status": "draft",
+      "depends": [
+        "period_covariance",
+        "jordan_divisor_sum"
+      ]
+    },
+    {
+      "id": "multiple_inverse_constraint",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "variance_optimizer",
+      "status": "draft",
+      "depends": [
+        "period_variance_identity",
+        "multiple_inverse_constraint",
+        "cauchy_schwarz"
+      ]
+    },
+    {
+      "id": "period_mean_square_optimizer",
+      "status": "draft",
+      "depends": [
+        "variance_optimizer",
+        "jordan_divisor_sum"
+      ]
+    },
+    {
+      "id": "squarefree_euler_sum",
+      "status": "draft",
+      "depends": [
+        "euler_product",
+        "jordan_divisor_sum"
+      ]
+    },
+    {
+      "id": "variance_c2_limit",
+      "status": "draft",
+      "depends": [
+        "variance_optimizer",
+        "squarefree_euler_sum"
+      ]
+    },
+    {
+      "id": "mean_square_c2_limit",
+      "status": "draft",
+      "depends": [
+        "period_mean_square_optimizer",
+        "variance_c2_limit",
+        "cauchy_schwarz"
+      ]
+    },
+    {
+      "id": "wrong_objective_failure",
+      "status": "draft",
+      "depends": [
+        "variance_c2_limit",
+        "mean_square_c2_limit"
+      ]
+    },
+    {
+      "id": "pairwise_tail_envelope",
+      "status": "draft",
+      "depends": [
+        "period_variance_identity",
+        "abel_summation"
+      ]
+    },
+    {
+      "id": "exact_regression",
+      "status": "finite_test",
+      "depends": []
+    },
+    {
+      "id": "weighted_distance_vanishes",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "baez_duarte",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "weighted_distance_vanishes",
+        "baez_duarte"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 20,
+    "edges": 23,
+    "eligible": [],
+    "cycle_and_missing_rejected": true
+  },
+  "results": {
+    "variance": {
+      "crtChecks": 121,
+      "momentChecks": 32,
+      "inverseChecks": 36,
+      "optimalityChecks": 24,
+      "tailChecks": 48,
+      "centeredChecks": 12351,
+      "rows": [
+        {
+          "L": 4,
+          "variance": 0.18181818181818,
+          "c2": 1.45454545454545,
+          "pointLower": 0.03443526170798
+        },
+        {
+          "L": 8,
+          "variance": 0.14814814814814,
+          "c2": 1.33333333333333,
+          "pointLower": 0.01851851851851
+        },
+        {
+          "L": 16,
+          "variance": 0.13823747222907,
+          "c2": 1.31325598617625,
+          "pointLower": 0.0163548854792
+        },
+        {
+          "L": 32,
+          "variance": 0.13391061756127,
+          "c2": 1.2930345464756,
+          "pointLower": 0.01431154090469
+        },
+        {
+          "L": 64,
+          "variance": 0.13151377343368,
+          "c2": 1.28354738583723,
+          "pointLower": 0.01339985333585
+        },
+        {
+          "L": 128,
+          "variance": 0.13033380491577,
+          "c2": 1.27934525750353,
+          "pointLower": 0.01300562881495
+        },
+        {
+          "L": 256,
+          "variance": 0.12976461399134,
+          "c2": 1.27728608358581,
+          "pointLower": 0.01281459535839
+        },
+        {
+          "L": 512,
+          "variance": 0.12948689545782,
+          "c2": 1.27628422521599,
+          "pointLower": 0.01272216218386
+        }
+      ]
+    },
+    "meanSquare": {
+      "exactChecks": 11,
+      "perturbChecks": 48,
+      "rows": [
+        {
+          "L": 2,
+          "meanSquare": 0.5,
+          "c2": 2,
+          "pointLower": 0.16666666666666,
+          "weightedDistance": 0
+        },
+        {
+          "L": 3,
+          "meanSquare": 0.28571428571428,
+          "c2": 1.14285714285714,
+          "pointLower": 0.00340136054421,
+          "weightedDistance": 0.26716141001855
+        },
+        {
+          "L": 4,
+          "meanSquare": 0.24,
+          "c2": 0.96,
+          "pointLower": 0.00026666666666,
+          "weightedDistance": 0.39098181818181
+        },
+        {
+          "L": 5,
+          "meanSquare": 0.18666666666666,
+          "c2": 1.01333333333333,
+          "pointLower": 0.00002962962962,
+          "weightedDistance": 0.1632
+        },
+        {
+          "L": 8,
+          "meanSquare": 0.16085790884718,
+          "c2": 1.10455764075067,
+          "pointLower": 0.00182205003989,
+          "weightedDistance": 0.13043690068609
+        },
+        {
+          "L": 16,
+          "meanSquare": 0.14447069042969,
+          "c2": 1.19943490555757,
+          "pointLower": 0.00662904692579,
+          "weightedDistance": 0.07052264906653
+        },
+        {
+          "L": 32,
+          "meanSquare": 0.13530142982066,
+          "c2": 1.25238468545155,
+          "pointLower": 0.01061633824174,
+          "weightedDistance": 0.01627435552732
+        },
+        {
+          "L": 64,
+          "meanSquare": 0.13232216329829,
+          "c2": 1.26121234760282,
+          "pointLower": 0.01137198175669,
+          "weightedDistance": 0.00958633662301
+        },
+        {
+          "L": 128,
+          "meanSquare": 0.13067483184344,
+          "c2": 1.26921741966026,
+          "pointLower": 0.01207966984142,
+          "weightedDistance": 0.00406900757431
+        },
+        {
+          "L": 256,
+          "meanSquare": 0.12992743303705,
+          "c2": 1.27226668360048,
+          "pointLower": 0.01235485783313,
+          "weightedDistance": 0.00194833415068
+        },
+        {
+          "L": 512,
+          "meanSquare": 0.1295603302918,
+          "c2": 1.27387360149485,
+          "pointLower": 0.01250112493262,
+          "weightedDistance": 0.00087999220339
+        }
+      ]
+    }
+  },
+  "limit_display_only": {
+    "variance": 0.12921217472753588,
+    "c2": 1.2752730483652153,
+    "pointLower": 0.012629208526046357
+  },
+  "training_examples": [
+    {
+      "id": "period_identity",
+      "label": "draft_math_not_verified",
+      "reason": "human derivation; finite tests separate"
+    },
+    {
+      "id": "period_optimizer",
+      "label": "negative_rh_route",
+      "reason": "exact unweighted mean-square minimizer retains nonzero weighted residual at n=2"
+    },
+    {
+      "id": "variance_optimizer",
+      "label": "negative_rh_route",
+      "reason": "same fixed-point obstruction"
+    },
+    {
+      "id": "uniform_period_lower",
+      "label": "negative_inference",
+      "reason": "period mean lower bound alone is not weighted RH counterexample"
+    },
+    {
+      "id": "pairwise_tail",
+      "label": "finite_certificate_method",
+      "reason": "tail enclosure proved on paper; finite regression only"
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/math/0202141",
+    "https://dlmf.nist.gov/27.2",
+    "https://dlmf.nist.gov/27.4",
+    "https://dlmf.nist.gov/27.6",
+    "https://math.mit.edu/~drew/shortgrh/",
+    "https://www.claymath.org/millennium/riemann-hypothesis/"
+  ],
+  "lean_compiled": false,
+  "neural_retrained": false
+}
