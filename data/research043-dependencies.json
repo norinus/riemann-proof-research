@@ -39,7 +39,8 @@
       "status": "draft",
       "depends": [
         "jordan_product",
-        "mobius_inversion"
+        "mobius_inversion",
+        "crt"
       ]
     },
     {
@@ -132,11 +133,29 @@
         "baez_duarte",
         "weighted_distance_vanishes"
       ]
+    },
+    {
+      "id": "prime_number_theorem",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "variance_divergence_rate",
+      "status": "draft",
+      "depends": [
+        "cap_tradeoff",
+        "prime_number_theorem"
+      ]
+    },
+    {
+      "id": "crt",
+      "status": "reference",
+      "depends": []
     }
   ],
   "graph_audit": {
-    "nodes": 20,
-    "edges": 19,
+    "nodes": 23,
+    "edges": 22,
     "eligible": [],
     "invalid_graphs_rejected": 3
   },
@@ -181,6 +200,11 @@
       "id": "variance_divergence",
       "label": "necessary_not_sufficient",
       "reason": "Divergence is necessary for E->0, not sufficient."
+    },
+    {
+      "id": "variance_rate",
+      "label": "necessary_not_sufficient",
+      "reason": "Growth bound on V is not an upper bound on E."
     }
   ],
   "sources": [
@@ -193,5 +217,11 @@
   ],
   "lean_compiled": false,
   "neural_retrained": false,
-  "independent_rh_complete": false
+  "independent_rh_complete": false,
+  "asymptotic_corollary": {
+    "status": "draft",
+    "statement": "For any normalized finite-candidate sequence E->0, liminf E*V*log(1/E)^2 >= 3/3200.",
+    "requires": "Classical prime number theorem, not RH",
+    "formal_verified": false
+  }
 }
