@@ -1,0 +1,197 @@
+{
+  "research": 43,
+  "base_head": "54ba833e3f6372a9793668fdd493cd5bf9aaa388",
+  "source_blob": "8730f4b88baac1c54590d2f5f448734a25b812b0",
+  "remote_source_equal": true,
+  "graph": [
+    {
+      "id": "mobius_inversion",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "jordan_product",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "absolute_euler_product",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "cauchy_schwarz",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "infinitely_many_primes",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "baez_duarte",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "period_variance_042",
+      "status": "draft",
+      "depends": [
+        "jordan_product",
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "multiple_inverse",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "zeta2_rational_upper",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "prime_gram_rank_one",
+      "status": "draft",
+      "depends": [
+        "jordan_product",
+        "absolute_euler_product",
+        "multiple_inverse"
+      ]
+    },
+    {
+      "id": "prime_bessel",
+      "status": "draft",
+      "depends": [
+        "prime_gram_rank_one",
+        "period_variance_042",
+        "cauchy_schwarz",
+        "zeta2_rational_upper"
+      ]
+    },
+    {
+      "id": "prime_jump",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "weighted_pair",
+      "status": "draft",
+      "depends": [
+        "prime_jump"
+      ]
+    },
+    {
+      "id": "prime_error_sum",
+      "status": "draft",
+      "depends": [
+        "weighted_pair"
+      ]
+    },
+    {
+      "id": "cap_tradeoff",
+      "status": "draft",
+      "depends": [
+        "prime_bessel",
+        "prime_error_sum"
+      ]
+    },
+    {
+      "id": "variance_diverges_if_E_zero",
+      "status": "draft",
+      "depends": [
+        "cap_tradeoff",
+        "infinitely_many_primes"
+      ]
+    },
+    {
+      "id": "finite_interpolation",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "exact_regressions",
+      "status": "finite_test",
+      "depends": []
+    },
+    {
+      "id": "weighted_distance_vanishes",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "baez_duarte",
+        "weighted_distance_vanishes"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 20,
+    "edges": 19,
+    "eligible": [],
+    "invalid_graphs_rejected": 3
+  },
+  "tests": {
+    "finite_euler_gram": 203,
+    "coefficient_bounds": 680,
+    "prime_jump": 2125,
+    "weighted_pair": 2125,
+    "tradeoff": 340,
+    "cap_checks": 340,
+    "invalid_normalization_rejected": 1,
+    "finite_interpolation": 6,
+    "zeta_upper": "5989/3600",
+    "cap_example": {
+      "X": 97,
+      "V_cap": "1/5",
+      "E_lower": "8/28227"
+    }
+  },
+  "training_examples": [
+    {
+      "id": "bounded_period_variance",
+      "label": "negative_rh_route",
+      "reason": "Every normalized finite candidate sequence with bounded periodic variance has a positive uniform weighted error floor."
+    },
+    {
+      "id": "prime_gram",
+      "label": "draft_math_not_verified",
+      "reason": "Exact Euler-product derivation; finite regression not formal verification."
+    },
+    {
+      "id": "finite_interpolation",
+      "label": "negative_inference",
+      "reason": "Zero finite prefix does not certify infinite error convergence."
+    },
+    {
+      "id": "unweighted_preconditioning",
+      "label": "candidate_only",
+      "reason": "Periodic covariance may precondition weighted solve, but fixed cap cannot be used as proof objective."
+    },
+    {
+      "id": "variance_divergence",
+      "label": "necessary_not_sufficient",
+      "reason": "Divergence is necessary for E->0, not sufficient."
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/math/0202141",
+    "https://dlmf.nist.gov/27.2",
+    "https://dlmf.nist.gov/27.4",
+    "https://dlmf.nist.gov/27.6",
+    "https://math.mit.edu/~drew/shortgrh/",
+    "https://www.claymath.org/millennium/riemann-hypothesis/"
+  ],
+  "lean_compiled": false,
+  "neural_retrained": false,
+  "independent_rh_complete": false
+}
