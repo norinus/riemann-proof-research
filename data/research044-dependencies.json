@@ -1,0 +1,202 @@
+{
+  "research": 44,
+  "base_head": "a3607f73235a74d10013d41c67689001b9a1528c",
+  "source_blob": "1caf3ea18ea7638320ee6e7b1af8bf5afaf1b6f8",
+  "remote_source_equal": true,
+  "graph": [
+    {
+      "id": "mobius_inversion",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "crt",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "jordan_product",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "zeta2_euler",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "cauchy_schwarz",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "baez_duarte",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "period_variance",
+      "status": "draft",
+      "depends": [
+        "crt",
+        "jordan_product",
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "ramanujan_basis",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "coefficient_inverse",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "gcd_gram_majorant",
+      "status": "draft",
+      "depends": [
+        "jordan_product",
+        "zeta2_euler",
+        "coefficient_inverse"
+      ]
+    },
+    {
+      "id": "gcd_sum_budget",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "signed_coefficient_bound",
+      "status": "draft",
+      "depends": [
+        "gcd_gram_majorant",
+        "gcd_sum_budget",
+        "period_variance",
+        "cauchy_schwarz"
+      ]
+    },
+    {
+      "id": "jump_inverse",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion"
+      ]
+    },
+    {
+      "id": "difference_energy",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "squarefree_discrepancy",
+      "status": "draft",
+      "depends": [
+        "jump_inverse",
+        "difference_energy",
+        "cauchy_schwarz"
+      ]
+    },
+    {
+      "id": "squarefree_tradeoff",
+      "status": "draft",
+      "depends": [
+        "signed_coefficient_bound",
+        "squarefree_discrepancy"
+      ]
+    },
+    {
+      "id": "squarefree_density",
+      "status": "draft",
+      "depends": [
+        "mobius_inversion",
+        "zeta2_euler"
+      ]
+    },
+    {
+      "id": "variance_inverse_error",
+      "status": "draft",
+      "depends": [
+        "squarefree_tradeoff",
+        "squarefree_density"
+      ]
+    },
+    {
+      "id": "exact_regression",
+      "status": "finite_test",
+      "depends": []
+    },
+    {
+      "id": "weighted_distance_zero",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "baez_duarte",
+        "weighted_distance_zero"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 21,
+    "edges": 24,
+    "eligible": [],
+    "invalid_graphs_rejected": 3
+  },
+  "tests": {
+    "ramanujan_difference": 3520,
+    "basis_reconstruction": 1800,
+    "jump_inverse": 4680,
+    "tradeoff_certificates": 240,
+    "exact_prefix": 5,
+    "normalization_rejected": 1,
+    "rational_rate_constant": "243/25000000"
+  },
+  "training_examples": [
+    {
+      "id": "squarefree_signed_test",
+      "label": "draft_math_not_verified",
+      "reason": "Signed squarefree coefficient functional and GCD Gram upper bound; use only for candidate analysis until verified."
+    },
+    {
+      "id": "variance_inverse_error",
+      "label": "necessary_not_sufficient",
+      "reason": "E->0 requires liminf EV >= 243/25000000; not a proof of existence."
+    },
+    {
+      "id": "subinverse_variance",
+      "label": "negative_rh_route",
+      "reason": "Sequences with V=o(1/E) cannot achieve E->0."
+    },
+    {
+      "id": "ramanujan_basis",
+      "label": "candidate_only",
+      "reason": "Exact change of basis, not a weighted diagonalization or a proof of density."
+    },
+    {
+      "id": "finite_prefix",
+      "label": "negative_inference",
+      "reason": "Zero prefix error does not imply vanishing full weighted error."
+    }
+  ],
+  "sources": [
+    "https://arxiv.org/abs/math/0202141",
+    "https://dlmf.nist.gov/27.4",
+    "https://dlmf.nist.gov/27.6",
+    "https://mathworld.wolfram.com/Squarefree.html",
+    "https://math.mit.edu/~drew/shortgrh/",
+    "https://www.claymath.org/news/millennium-prize-problems-update/",
+    "https://www.claymath.org/millennium/riemann-hypothesis/"
+  ],
+  "lean_compiled": false,
+  "neural_retrained": false,
+  "independent_rh_complete": false
+}
