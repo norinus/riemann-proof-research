@@ -1,0 +1,268 @@
+{
+  "research": 45,
+  "base_head": "4d17ba7191152eb578311bae10eb9fa96062c507",
+  "graph": [
+    {
+      "id": "finite_dirichlet",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "floor_composition",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "normalization",
+      "status": "draft",
+      "depends": [
+        "finite_dirichlet"
+      ]
+    },
+    {
+      "id": "newton_residual",
+      "status": "draft",
+      "depends": [
+        "finite_dirichlet",
+        "floor_composition",
+        "normalization"
+      ]
+    },
+    {
+      "id": "prefix_square",
+      "status": "draft",
+      "depends": [
+        "newton_residual"
+      ]
+    },
+    {
+      "id": "block_telescoping",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "dilation_norm",
+      "status": "draft",
+      "depends": [
+        "block_telescoping"
+      ]
+    },
+    {
+      "id": "energy_upper",
+      "status": "draft",
+      "depends": [
+        "dilation_norm",
+        "newton_residual"
+      ]
+    },
+    {
+      "id": "interval_certificate",
+      "status": "finite_test",
+      "depends": [
+        "normalization",
+        "block_telescoping"
+      ]
+    },
+    {
+      "id": "full_step_failure",
+      "status": "finite_test",
+      "depends": [
+        "prefix_square",
+        "interval_certificate"
+      ]
+    },
+    {
+      "id": "damped_descent",
+      "status": "finite_test",
+      "depends": [
+        "interval_certificate",
+        "newton_residual"
+      ]
+    },
+    {
+      "id": "baez_duarte",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "weighted_distance_zero",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "baez_duarte",
+        "weighted_distance_zero"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 14,
+    "edges": 16,
+    "eligible": [],
+    "invalid_graphs_rejected": 3
+  },
+  "tests": {
+    "prefix": 495,
+    "identity": 1600,
+    "convolution": 1600,
+    "norms": 50,
+    "blocks": 112,
+    "rejected": 1,
+    "rows": [
+      {
+        "K": 1,
+        "M": 2,
+        "t": "1/1",
+        "base": [
+          "5658184453058568787",
+          "5698706956515584739"
+        ],
+        "next": [
+          "3956454456850659832",
+          "4028494462996464376"
+        ],
+        "scale": "18446744073709551616",
+        "verdict": "decrease",
+        "baseDecimal": [
+          0.3067307938164903,
+          0.3089275231306227
+        ],
+        "nextDecimal": [
+          0.2144798258728721,
+          0.2183851224313296
+        ]
+      },
+      {
+        "K": 1,
+        "M": 3,
+        "t": "1/1",
+        "base": [
+          "5658184453058568787",
+          "5698706956515584739"
+        ],
+        "next": [
+          "6514042712413874489",
+          "6734665231235397021"
+        ],
+        "scale": "18446744073709551616",
+        "verdict": "increase",
+        "baseDecimal": [
+          0.3067307938164903,
+          0.3089275231306227
+        ],
+        "nextDecimal": [
+          0.3531269630231245,
+          0.36508693373340045
+        ]
+      },
+      {
+        "K": 1,
+        "M": 3,
+        "t": "1/2",
+        "base": [
+          "5658184453058568787",
+          "5698706956515584739"
+        ],
+        "next": [
+          "4505788719779497408",
+          "4618351229382316879"
+        ],
+        "scale": "18446744073709551616",
+        "verdict": "decrease",
+        "baseDecimal": [
+          0.3067307938164903,
+          0.3089275231306227
+        ],
+        "nextDecimal": [
+          0.24425929593728055,
+          0.2503613218098704
+        ]
+      },
+      {
+        "K": 2,
+        "M": 8,
+        "t": "1/1",
+        "base": [
+          "1817725377440544957",
+          "1872881007145927723"
+        ],
+        "next": [
+          "2215416236044667409",
+          "3297141953327736824"
+        ],
+        "scale": "18446744073709551616",
+        "verdict": "increase",
+        "baseDecimal": [
+          0.09853909016015362,
+          0.10152908283772272
+        ],
+        "nextDecimal": [
+          0.12009795480396437,
+          0.1787384234395516
+        ]
+      },
+      {
+        "K": 3,
+        "M": 15,
+        "t": "1/1",
+        "base": [
+          "1246178284718468193",
+          "1306711900993763639"
+        ],
+        "next": [
+          "2397706729426260428",
+          "5680029509444390618"
+        ],
+        "scale": "18446744073709551616",
+        "verdict": "increase",
+        "baseDecimal": [
+          0.06755546017980113,
+          0.07083699409350509
+        ],
+        "nextDecimal": [
+          0.12997994225135326,
+          0.30791501669606913
+        ]
+      }
+    ]
+  },
+  "training_examples": [
+    {
+      "id": "prefix_square",
+      "label": "candidate_only",
+      "reason": "Exact Dirichlet convolution prefix amplification; no global norm guarantee."
+    },
+    {
+      "id": "full_step_failure",
+      "label": "negative_inference",
+      "reason": "K=1,2,3 full Newton steps strictly increase infinite weighted energy despite squared prefix."
+    },
+    {
+      "id": "damped_descent",
+      "label": "finite_certified_descent",
+      "reason": "K=1 M=3 t=1/2 reduces energy, but no uniform contraction."
+    },
+    {
+      "id": "bounded_tail",
+      "label": "draft_math_not_verified",
+      "reason": "Explicit tail upper bound using exact dilation norm; coefficient growth may dominate."
+    },
+    {
+      "id": "mobius_prefix_family",
+      "label": "negative_rh_route",
+      "reason": "Research 026 followup and Baez-Duarte 2000 Proposition 4.6 exclude full sequence convergence for one extra modulus."
+    }
+  ],
+  "lean_compiled": false,
+  "neural_retrained": false,
+  "independent_rh_complete": false,
+  "sources": [
+    "https://arxiv.org/abs/math/0202141",
+    "https://arxiv.org/html/math/0011254v1",
+    "https://math.mit.edu/~drew/erh/index.html",
+    "https://www.claymath.org/news/millennium-prize-problems-update/"
+  ]
+}
