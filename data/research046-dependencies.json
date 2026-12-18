@@ -1,0 +1,185 @@
+{
+  "research": 46,
+  "base_head": "9ead1f2235874b247a63c8467afb7609c0845f39",
+  "graph": [
+    {
+      "id": "finite_convolution",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "dyadic_telescope",
+      "status": "draft",
+      "depends": [
+        "finite_convolution"
+      ]
+    },
+    {
+      "id": "dyadic_partition",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "dyadic_cauchy",
+      "status": "draft",
+      "depends": [
+        "dyadic_telescope",
+        "dyadic_partition"
+      ]
+    },
+    {
+      "id": "rational_log_bound",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "fixed_factor_barrier",
+      "status": "draft",
+      "depends": [
+        "dyadic_cauchy",
+        "rational_log_bound"
+      ]
+    },
+    {
+      "id": "odd_chain_test",
+      "status": "draft",
+      "depends": [
+        "finite_convolution"
+      ]
+    },
+    {
+      "id": "zeta_continuation",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "mellin_identity",
+      "status": "draft",
+      "depends": [
+        "zeta_continuation"
+      ]
+    },
+    {
+      "id": "general_zero_obstruction",
+      "status": "draft",
+      "depends": [
+        "mellin_identity",
+        "finite_convolution"
+      ]
+    },
+    {
+      "id": "exact_interval_regression",
+      "status": "finite_test",
+      "depends": []
+    },
+    {
+      "id": "escape_candidate",
+      "status": "finite_test",
+      "depends": [
+        "odd_chain_test",
+        "fixed_factor_barrier",
+        "exact_interval_regression"
+      ]
+    },
+    {
+      "id": "prefix_amplification",
+      "status": "draft",
+      "depends": [
+        "finite_convolution"
+      ]
+    },
+    {
+      "id": "weighted_distance_zero",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "baez_duarte",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "baez_duarte",
+        "weighted_distance_zero"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 16,
+    "edges": 15,
+    "eligible": [],
+    "invalid_graphs_rejected": 3
+  },
+  "tests": {
+    "telescopes": 1152,
+    "cauchy": 1152,
+    "factorChecks": 28,
+    "block": 8,
+    "prefix": 22,
+    "logUpper": "189094979/272806380",
+    "barrier": "1454749401341759/18605830242176100",
+    "barrierDecimal": 0.07818782512828164,
+    "rows": [
+      {
+        "K": 1,
+        "lo": "1448783292089583029151/4722366482869645213696",
+        "hi": "1453970805618916220959/4722366482869645213696",
+        "loDecimal": 0.30679179545785684,
+        "hiDecimal": 0.307890294176275
+      },
+      {
+        "K": 3,
+        "lo": "1668074943508354977109/4722366482869645213696",
+        "hi": "1696318072723613448319/4722366482869645213696",
+        "loDecimal": 0.3532286089102331,
+        "hiDecimal": 0.3592093241549542
+      },
+      {
+        "K": 15,
+        "lo": "4173688848270027106335/4722366482869645213696",
+        "hi": "5792769459814129811657/4722366482869645213696",
+        "loDecimal": 0.8838129915181419,
+        "hiDecimal": 1.2266666470777658
+      }
+    ],
+    "escape": {
+      "lo": "319160342900215685835/4722366482869645213696",
+      "hi": "81727397876440699887/1180591620717411303424",
+      "loDecimal": 0.0675848314733657,
+      "hiDecimal": 0.06922579869470641
+    }
+  },
+  "training_examples": [
+    {
+      "id": "fixed_factor_barrier",
+      "label": "negative_rh_route_draft",
+      "reason": "No finite convolution descendant of delta_1-2 delta_2 can have E tending to zero; exact-prefix growth is not enough."
+    },
+    {
+      "id": "general_zero_obstruction",
+      "label": "candidate_lemma_draft",
+      "reason": "Any fixed seed zero in Re(s)>1/2 except 1 creates an evaluation obstruction."
+    },
+    {
+      "id": "escape_candidate",
+      "label": "finite_certified_escape",
+      "reason": "A normalized additive candidate with exact prefix 3 has E upper strictly below fixed-factor barrier."
+    },
+    {
+      "id": "odd_chain_test",
+      "label": "candidate_pruning_draft",
+      "reason": "Exact rational test for dyadic factor; use only within the designated factor family."
+    },
+    {
+      "id": "prefix_amplification",
+      "label": "negative_inference",
+      "reason": "The Newton prefix square law does not imply global convergence."
+    }
+  ],
+  "lean_compiled": false,
+  "neural_retrained": false,
+  "independent_rh_complete": false
+}
