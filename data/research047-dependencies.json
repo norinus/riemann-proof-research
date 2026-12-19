@@ -1,0 +1,164 @@
+{
+  "research": 47,
+  "base_head": "842ec2a686bb9218ee752a734e1e1bebfd8f4e48",
+  "graph": [
+    {
+      "id": "mobius",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "weighted_difference_bound",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "harmonic_square_bound",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "prefix_repair",
+      "status": "draft",
+      "depends": [
+        "mobius"
+      ]
+    },
+    {
+      "id": "repair_tail_bound",
+      "status": "draft",
+      "depends": [
+        "prefix_repair",
+        "weighted_difference_bound",
+        "harmonic_square_bound"
+      ]
+    },
+    {
+      "id": "adaptive_exact_prefix",
+      "status": "draft",
+      "depends": [
+        "repair_tail_bound"
+      ]
+    },
+    {
+      "id": "baez_duarte",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "normalized_distance_equivalence",
+      "status": "draft",
+      "depends": [
+        "baez_duarte"
+      ]
+    },
+    {
+      "id": "fixed_prefix_equivalence",
+      "status": "draft",
+      "depends": [
+        "normalized_distance_equivalence",
+        "repair_tail_bound"
+      ]
+    },
+    {
+      "id": "exact_interval_test",
+      "status": "finite_test",
+      "depends": []
+    },
+    {
+      "id": "improving_extension",
+      "status": "finite_test",
+      "depends": [
+        "exact_interval_test"
+      ]
+    },
+    {
+      "id": "worsening_extension",
+      "status": "finite_test",
+      "depends": [
+        "exact_interval_test"
+      ]
+    },
+    {
+      "id": "weighted_distance_zero",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "normalized_distance_equivalence",
+        "weighted_distance_zero"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 14,
+    "edges": 12,
+    "eligible": [],
+    "invalid_graphs_rejected": 3
+  },
+  "tests": {
+    "harmonic": 63,
+    "repairs": 96,
+    "prefixChecks": 832,
+    "tailChecks": 2304,
+    "rejected": 3,
+    "better": {
+      "coefficient": "2/3",
+      "before": {
+        "lo": "319160342900215685835/4722366482869645213696",
+        "hi": "81727397876440699887/1180591620717411303424",
+        "loDecimal": 0.0675848314733657,
+        "hiDecimal": 0.06922579869470641
+      },
+      "after": {
+        "lo": "194396414984949979973/4722366482869645213696",
+        "hi": "202866151580682259601/4722366482869645213696",
+        "loDecimal": 0.041165042080093056,
+        "hiDecimal": 0.04295857856788073
+      }
+    },
+    "worse": {
+      "coefficient": "7/6",
+      "before": {
+        "lo": "613462301035683759373/2361183241434822606848",
+        "hi": "1263277584131260775591/4722366482869645213696",
+        "loDecimal": 0.25981139043783,
+        "hiDecimal": 0.2675094338217485
+      },
+      "after": {
+        "lo": "1335280427318678736457/4722366482869645213696",
+        "hi": "1374352651134862502705/4722366482869645213696",
+        "loDecimal": 0.2827566289406805,
+        "hiDecimal": 0.291030494164381
+      }
+    }
+  },
+  "training_examples": [
+    {
+      "id": "prefix_repair",
+      "label": "candidate_lemma_draft",
+      "reason": "Exact finite prefix enforced by additive Mobius correction; not itself convergence."
+    },
+    {
+      "id": "adaptive_exact_prefix",
+      "label": "conditional_transfer_draft",
+      "reason": "Given E->0, K^2 E->0 preserves convergence; does not establish E->0."
+    },
+    {
+      "id": "improving_extension",
+      "label": "finite_certified_descent",
+      "reason": "Compare new upper to old lower; prefix preserved."
+    },
+    {
+      "id": "worsening_extension",
+      "label": "finite_certified_failure",
+      "reason": "Exact extension can increase energy; compare new lower to old upper."
+    }
+  ],
+  "lean_compiled": false,
+  "neural_retrained": false,
+  "independent_rh_complete": false
+}
