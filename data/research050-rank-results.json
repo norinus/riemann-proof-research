@@ -1,0 +1,152 @@
+{
+  "N": 1024,
+  "scale": "1099511627776",
+  "rows": 40,
+  "coarseCertified": 27,
+  "overlap": 40,
+  "epochsPerFold": 160,
+  "folds": [
+    {
+      "hold": "0/1,1/1,-2/1",
+      "train": 30,
+      "test": 8,
+      "initial": 9.400362765708456,
+      "final": 0.023727016970013684,
+      "cases": [
+        {
+          "name": "positive_mean",
+          "baseline": {
+            "m": 2,
+            "drop": 0.20992860040665753
+          },
+          "coarse": {
+            "m": 2,
+            "drop": 0.20992860040665753
+          },
+          "mlp": {
+            "m": 4,
+            "drop": 0.04382919036321655
+          },
+          "oracle": {
+            "m": 2,
+            "drop": 0.20992860040665753
+          }
+        }
+      ]
+    },
+    {
+      "hold": "0/1,1/1,0/1,-3/1",
+      "train": 24,
+      "test": 16,
+      "initial": 8.216560106967313,
+      "final": 0.0015073216435598743,
+      "cases": [
+        {
+          "name": "zero_mean",
+          "baseline": {
+            "m": 3,
+            "drop": 0.138267269327
+          },
+          "coarse": {
+            "m": 3,
+            "drop": 0.138267269327
+          },
+          "mlp": {
+            "m": 3,
+            "drop": 0.138267269327
+          },
+          "oracle": {
+            "m": 3,
+            "drop": 0.138267269327
+          }
+        },
+        {
+          "name": "frozen_prefix_16",
+          "baseline": {
+            "m": 17,
+            "drop": 0.0024394233016284865
+          },
+          "coarse": {
+            "m": 17,
+            "drop": 0.0024394233016284865
+          },
+          "mlp": {
+            "m": 17,
+            "drop": 0.0024394233016284865
+          },
+          "oracle": {
+            "m": 17,
+            "drop": 0.0024394233016284865
+          }
+        }
+      ]
+    },
+    {
+      "hold": "0/1,1/1,-1/1,-1/1,-2/3",
+      "train": 30,
+      "test": 8,
+      "initial": 10.056616765723797,
+      "final": 0.03071582788856441,
+      "cases": [
+        {
+          "name": "exact_prefix_3",
+          "baseline": {
+            "m": 4,
+            "drop": 0.02745195798829774
+          },
+          "coarse": {
+            "m": 4,
+            "drop": 0.02745195798829774
+          },
+          "mlp": {
+            "m": 4,
+            "drop": 0.02745195798829774
+          },
+          "oracle": {
+            "m": 4,
+            "drop": 0.02745195798829774
+          }
+        }
+      ]
+    },
+    {
+      "hold": "0/1,1/1,-1/1,-1/1,0/1,-5/6",
+      "train": 30,
+      "test": 8,
+      "initial": 9.289777109903667,
+      "final": 0.02983767021604112,
+      "cases": [
+        {
+          "name": "exact_prefix_4",
+          "baseline": {
+            "m": 5,
+            "drop": 0.00025577248737227213
+          },
+          "coarse": {
+            "m": 6,
+            "drop": 0.013671393796392671
+          },
+          "mlp": {
+            "m": 6,
+            "drop": 0.013671393796392671
+          },
+          "oracle": {
+            "m": 6,
+            "drop": 0.013671393796392671
+          }
+        }
+      ]
+    }
+  ],
+  "coarse": {
+    "wins": 1,
+    "ties": 4,
+    "losses": 0
+  },
+  "mlp": {
+    "wins": 1,
+    "ties": 3,
+    "losses": 1
+  },
+  "note": "Stored fine labels are retrospective evaluation only; all rows screened, not compute-budget matched."
+}
