@@ -42,7 +42,7 @@ function research050Rank(rows){
   }folds.push({hold,train:train.length,test:test.length,initial,final,cases});
  }
  const cases=folds.flatMap(f=>f.cases),stats=k=>({wins:cases.filter(c=>c[k].drop>c.baseline.drop).length,ties:cases.filter(c=>c[k].drop===c.baseline.drop).length,losses:cases.filter(c=>c[k].drop<c.baseline.drop).length});
- // Every coarse positive certificate on a row with a stored fine certificate must fit the fine bound on B and overlap its D upper interval. Fine upper is not a lower, so no monotonicity assumption.
+ // Cross-check overlap of coarse and stored fine B intervals only; D upper bounds alone do not give an overlap test.
  let overlap=0;for(const r of rr){const [l,ld]=frac(r.B_lo),[h,hd]=frac(r.B_hi);if(r.s.lo*hd>h*scale||r.s.hi*ld<l*scale)throw Error("disjoint B intervals");overlap++}
  return {N,scale:scale.toString(),rows:rr.length,coarseCertified:rr.filter(r=>r.s.scoreNum>0n).length,overlap,epochsPerFold:160,folds,coarse:stats("coarse"),mlp:stats("mlp"),note:"Stored fine labels are retrospective evaluation only; all rows screened, not compute-budget matched."};
 }
