@@ -1,0 +1,264 @@
+{
+  "research": 51,
+  "base_head": "a5103727d591f572a6119d4ee0cfae76975212e1",
+  "graph": [
+    {
+      "id": "finite_sieve_identity",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "normalized_signed_mix",
+      "status": "draft",
+      "depends": [
+        "finite_sieve_identity"
+      ]
+    },
+    {
+      "id": "common_prefix",
+      "status": "draft",
+      "depends": [
+        "normalized_signed_mix"
+      ]
+    },
+    {
+      "id": "prime_only_window",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "prime_pair_difference",
+      "status": "draft",
+      "depends": [
+        "normalized_signed_mix",
+        "prime_only_window"
+      ]
+    },
+    {
+      "id": "prefix_energy",
+      "status": "draft",
+      "depends": [
+        "common_prefix"
+      ]
+    },
+    {
+      "id": "pair_energy",
+      "status": "draft",
+      "depends": [
+        "prime_pair_difference"
+      ]
+    },
+    {
+      "id": "uniform_lower",
+      "status": "draft",
+      "depends": [
+        "prefix_energy",
+        "pair_energy"
+      ]
+    },
+    {
+      "id": "pnt",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "signed_window_obstruction",
+      "status": "draft",
+      "depends": [
+        "uniform_lower",
+        "pnt"
+      ]
+    },
+    {
+      "id": "finite_tests",
+      "status": "finite_test",
+      "depends": [
+        "uniform_lower"
+      ]
+    },
+    {
+      "id": "wide_window_or_other_basis",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "wide_window_or_other_basis"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 13,
+    "edges": 12,
+    "eligible": []
+  },
+  "tests": {
+    "countChecks": 12426,
+    "pairChecks": 5810,
+    "prefixChecks": 1575,
+    "tailChecks": 56,
+    "certificateChecks": 56,
+    "cancellationChecks": 8,
+    "rejections": 5,
+    "examples": [
+      {
+        "Y": 11,
+        "Z": 22,
+        "P": 5,
+        "A": "0/1",
+        "weights": [
+          "-3456/743",
+          "0/1",
+          "4199/743"
+        ],
+        "partialEnergyFloor6": "353394",
+        "lower": "0/1"
+      },
+      {
+        "Y": 16,
+        "Z": 24,
+        "P": 4,
+        "A": "0/1",
+        "weights": [
+          "-6336/1093",
+          "0/1",
+          "7429/1093"
+        ],
+        "partialEnergyFloor6": "624565",
+        "lower": "0/1"
+      },
+      {
+        "Y": 24,
+        "Z": 48,
+        "P": 9,
+        "A": "0/1",
+        "weights": [
+          "-2336947200/419258243",
+          "0/1",
+          "2756205443/419258243"
+        ],
+        "partialEnergyFloor6": "1237164",
+        "lower": "0/1"
+      },
+      {
+        "Y": 32,
+        "Z": 64,
+        "P": 11,
+        "A": "0/1",
+        "weights": [
+          "-503445196800/81357828379",
+          "0/1",
+          "584803025179/81357828379"
+        ],
+        "partialEnergyFloor6": "1585060",
+        "lower": "0/1"
+      },
+      {
+        "Y": 48,
+        "Z": 96,
+        "P": 15,
+        "A": "0/1",
+        "weights": [
+          "-33880373297971200/4774915128332891",
+          "0/1",
+          "38655288426304091/4774915128332891"
+        ],
+        "partialEnergyFloor6": "2366298",
+        "lower": "0/1"
+      },
+      {
+        "Y": 64,
+        "Z": 128,
+        "P": 21,
+        "A": "0/1",
+        "weights": [
+          "-29617963429923938893824000/4609441644679897667051299",
+          "0/1",
+          "34227405074603836560875299/4609441644679897667051299"
+        ],
+        "partialEnergyFloor6": "3323930",
+        "lower": "0/1"
+      },
+      {
+        "Y": 96,
+        "Z": 192,
+        "P": 30,
+        "A": "0/1",
+        "weights": [
+          "-37637968207816763869214570226647040000000/5733832723908615040722728348665363402669",
+          "0/1",
+          "43371800931725378909937298575312403402669/5733832723908615040722728348665363402669"
+        ],
+        "partialEnergyFloor6": "5439226",
+        "lower": "101/5952"
+      },
+      {
+        "Y": 128,
+        "Z": 256,
+        "P": 37,
+        "A": "0/1",
+        "weights": [
+          "-14108823993973758656953107330907548596305920000000000/1899819694632366671621478615141939465778827136988251",
+          "0/1",
+          "16008643688606125328574585946049488062084747136988251/1899819694632366671621478615141939465778827136988251"
+        ],
+        "partialEnergyFloor6": "8350673",
+        "lower": "873/31744"
+      }
+    ],
+    "bounds": [
+      {
+        "Y": 100,
+        "Z": 200,
+        "P": 30,
+        "lower": "101/6200",
+        "floor6": "16290"
+      },
+      {
+        "Y": 1000,
+        "Z": 2000,
+        "P": 224,
+        "lower": "621/3100",
+        "floor6": "200322"
+      },
+      {
+        "Y": 10000,
+        "Z": 20000,
+        "P": 1780,
+        "lower": "98997/77500",
+        "floor6": "1277380"
+      },
+      {
+        "Y": 100000,
+        "Z": 200000,
+        "P": 14853,
+        "lower": "220611113/24800000",
+        "floor6": "8895609"
+      }
+    ]
+  },
+  "training_examples": [
+    {
+      "label": "negative_route",
+      "claim": "arbitrary signed coefficients with sum 1 and cutoffs in [Y,Z], 5Z<Y^2, can yield a uniformly bounded step approximation as Y grows",
+      "reason": "uniform_lower + PNT"
+    },
+    {
+      "label": "negative_inference",
+      "claim": "exact cancellation of effective density implies bounded norm",
+      "reason": "prime pair term survives; see exact cancellation examples"
+    },
+    {
+      "label": "open",
+      "claim": "a wider cutoff family or other basis yields controlled nonzero step limit",
+      "reason": "not ruled out by this bound"
+    }
+  ],
+  "rank_gate": {
+    "rule": "for energy budget B on norm squared, reject the entire narrow-window family if m*cert(Y,Z).lower>B; otherwise inconclusive",
+    "proof_status": "human derivation, uncompiled Lean scalar draft",
+    "neural_training": "not run; exact gate is a proposed prefilter, not integrated with existing ranker"
+  }
+}
