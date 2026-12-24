@@ -1,0 +1,165 @@
+{
+  "research": 52,
+  "base_head": "c2706755564b12bebec05e8e7e01c7a022f246e4",
+  "graph": [
+    {
+      "id": "sieve_finite_inclusion_exclusion",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "prefix_energy_all_windows",
+      "status": "draft",
+      "depends": [
+        "sieve_finite_inclusion_exclusion"
+      ]
+    },
+    {
+      "id": "mellin_finite_identity",
+      "status": "draft",
+      "depends": [
+        "sieve_finite_inclusion_exclusion"
+      ]
+    },
+    {
+      "id": "eta_real_zeta_bound",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "mellin_tail_cs",
+      "status": "draft",
+      "depends": [
+        "prefix_energy_all_windows"
+      ]
+    },
+    {
+      "id": "variation_necessary_bound",
+      "status": "draft",
+      "depends": [
+        "prefix_energy_all_windows",
+        "mellin_finite_identity",
+        "mellin_tail_cs",
+        "eta_real_zeta_bound"
+      ]
+    },
+    {
+      "id": "pnt",
+      "status": "reference",
+      "depends": []
+    },
+    {
+      "id": "stretched_exponential_obstruction",
+      "status": "draft",
+      "depends": [
+        "variation_necessary_bound",
+        "pnt"
+      ]
+    },
+    {
+      "id": "integer_root_upper",
+      "status": "draft",
+      "depends": []
+    },
+    {
+      "id": "rational_certificate",
+      "status": "draft",
+      "depends": [
+        "variation_necessary_bound",
+        "integer_root_upper"
+      ]
+    },
+    {
+      "id": "finite_tests",
+      "status": "finite_test",
+      "depends": [
+        "rational_certificate"
+      ]
+    },
+    {
+      "id": "unrestricted_large_variation_or_other_basis",
+      "status": "open",
+      "depends": []
+    },
+    {
+      "id": "independent_rh",
+      "status": "open",
+      "depends": [
+        "unrestricted_large_variation_or_other_basis"
+      ]
+    }
+  ],
+  "graph_audit": {
+    "nodes": 13,
+    "edges": 13,
+    "eligible": []
+  },
+  "tests": {
+    "js": {
+      "roots": 17984,
+      "monotone": 8,
+      "caseAssertions": 3,
+      "rejections": 6
+    },
+    "python": {
+      "root_checks": 17984,
+      "case_checks": 10,
+      "zeta_constant_checks": 1
+    },
+    "case_floors": [
+      {
+        "b": 1,
+        "L": 32,
+        "R": 32768,
+        "T": 213
+      },
+      {
+        "b": 1,
+        "L": 64,
+        "R": 65536,
+        "T": 1096
+      },
+      {
+        "b": 1,
+        "L": 64,
+        "R": 100000,
+        "T": 2061
+      },
+      {
+        "b": 1,
+        "L": 64,
+        "R": 200000,
+        "T": 6394
+      },
+      {
+        "b": 2,
+        "L": 64,
+        "R": 200000,
+        "T": 4733
+      }
+    ]
+  },
+  "training_examples": [
+    {
+      "label": "negative_route",
+      "claim": "Uniform bounded energy for normalized prime-cutoff mixtures of bounded total variation, even arbitrary upper cutoff",
+      "reason": "real Mellin evaluation at s in (1/2,1)"
+    },
+    {
+      "label": "negative_route",
+      "claim": "Polynomial coefficient growth can evade the arbitrary-width obstruction",
+      "reason": "PNT implies log(T) >= c_s Y^(1-s)/log Y under bounded energy"
+    },
+    {
+      "label": "open",
+      "claim": "Superpolynomial signed coefficient growth or alternate basis allows bounded energy",
+      "reason": "not excluded"
+    }
+  ],
+  "rank_gate": {
+    "rule": "if norm budget e<=b^2 and total variation budget T is below the rational lower bound, exclude window independent of max cutoff; otherwise inconclusive",
+    "integrated": false,
+    "neural_training": "not run"
+  },
+  "lean": "draft only; no Lean executable"
+}
