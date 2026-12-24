@@ -1,0 +1,3 @@
+# 연구 052 — 외부 공식 원자료 갱신 (2026-12-24 확인)
+
+Clay Mathematics Institute's new 2026-12-23 statement, https://www.claymath.org/news/millennium-prize-problems-update-2/, recognizes the Nov 20 formal RH proof announcement and the Dec 19 BSD announcement as historically significant, while stressing rigorous human understanding and the value of deliberate evaluation. The separate RH page still reads Active. The Nov 21 Lean FRO/Mathlib certification and MIT Nov 27 independent checker logs remain available. The external formal verification is not the project's independent derivation; no external proof was used as a premise. No assertion of prize award or independent RH completion.
