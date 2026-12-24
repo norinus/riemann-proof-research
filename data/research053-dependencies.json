@@ -1,0 +1,52 @@
+{
+  "nodes": [
+    {
+      "id": "gaussian_transform",
+      "status": "reference",
+      "deps": []
+    },
+    {
+      "id": "mixture",
+      "status": "draft",
+      "deps": [
+        "gaussian_transform"
+      ]
+    },
+    {
+      "id": "log_concavity",
+      "status": "draft",
+      "deps": [
+        "mixture"
+      ]
+    },
+    {
+      "id": "complex_roots",
+      "status": "draft",
+      "deps": [
+        "mixture"
+      ]
+    },
+    {
+      "id": "laguerre",
+      "status": "draft",
+      "deps": [
+        "mixture"
+      ]
+    },
+    {
+      "id": "rh",
+      "status": "open",
+      "deps": []
+    }
+  ],
+  "training": [
+    {
+      "claim": "positive even strictly log-concave kernel implies real zeros",
+      "label": "false"
+    },
+    {
+      "claim": "first Laguerre inequality implies real zeros",
+      "label": "false"
+    }
+  ]
+}
