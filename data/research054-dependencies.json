@@ -1,0 +1,112 @@
+{
+  "nodes": [
+    {
+      "id": "xi_gamma",
+      "status": "reference",
+      "deps": []
+    },
+    {
+      "id": "jensen_polya",
+      "status": "reference",
+      "deps": [
+        "xi_gamma"
+      ]
+    },
+    {
+      "id": "cubic_discriminant",
+      "status": "derived_not_kernel_checked",
+      "deps": []
+    },
+    {
+      "id": "normalized_deficit",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "cubic_discriminant"
+      ]
+    },
+    {
+      "id": "reciprocal_gap",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "normalized_deficit"
+      ]
+    },
+    {
+      "id": "known_cubic_turan",
+      "status": "reference",
+      "deps": [
+        "xi_gamma"
+      ]
+    },
+    {
+      "id": "gaussian_mixture",
+      "status": "derived_not_kernel_checked",
+      "deps": []
+    },
+    {
+      "id": "strict_witness",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "gaussian_mixture",
+        "cubic_discriminant"
+      ]
+    },
+    {
+      "id": "rational_tests",
+      "status": "finite_test_pass",
+      "deps": [
+        "normalized_deficit",
+        "strict_witness"
+      ]
+    },
+    {
+      "id": "xi_exploration",
+      "status": "nonrigorous_numeric",
+      "deps": [
+        "xi_gamma",
+        "reciprocal_gap"
+      ]
+    },
+    {
+      "id": "all_degree_hyperbolicity",
+      "status": "open_independent",
+      "deps": [
+        "jensen_polya"
+      ]
+    },
+    {
+      "id": "rh_independent",
+      "status": "open_independent",
+      "deps": [
+        "all_degree_hyperbolicity"
+      ]
+    }
+  ],
+  "training": [
+    {
+      "claim": "positive even strictly log-concave Gaussian kernel, strict first Laguerre and J(2,0) real-rooted imply J(3,0) real-rooted",
+      "label": "false",
+      "witness": {
+        "c": "19/10",
+        "t": "2",
+        "discriminant": "-923/160000"
+      }
+    },
+    {
+      "claim": "for positive gamma and p,q in (0,1), cubic hyperbolicity iff reciprocal square-root deficit difference <= 1",
+      "label": "derived_not_kernel_checked"
+    },
+    {
+      "claim": "all fixed-degree or small-shift numerical checks prove all degrees and all shifts",
+      "label": "false"
+    }
+  ],
+  "tests": {
+    "factor": 400,
+    "resultant": 400,
+    "reciprocal": 400,
+    "boundary": 40,
+    "witness": 207
+  },
+  "ranking_policy": "Use exact discriminant to reject synthetic cubic candidates with negative sign; exploratory floats may rank but never certify. No neural retraining or integration."
+}
