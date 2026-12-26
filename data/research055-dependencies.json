@@ -1,0 +1,108 @@
+{
+  "nodes": [
+    {
+      "id": "xi_jensen",
+      "status": "reference",
+      "deps": []
+    },
+    {
+      "id": "newton_sums",
+      "status": "reference",
+      "deps": []
+    },
+    {
+      "id": "hermite_criterion",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "newton_sums"
+      ]
+    },
+    {
+      "id": "schur_gate",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "hermite_criterion"
+      ]
+    },
+    {
+      "id": "finite_exact_tests",
+      "status": "finite_test_pass",
+      "deps": [
+        "schur_gate"
+      ]
+    },
+    {
+      "id": "gaussian_family",
+      "status": "derived_not_kernel_checked",
+      "deps": []
+    },
+    {
+      "id": "quartic_witness",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "gaussian_family",
+        "hermite_criterion"
+      ]
+    },
+    {
+      "id": "independent_sturm_checks",
+      "status": "finite_test_pass",
+      "deps": [
+        "quartic_witness"
+      ]
+    },
+    {
+      "id": "theta_interval_coefficients",
+      "status": "open_independent",
+      "deps": [
+        "xi_jensen"
+      ]
+    },
+    {
+      "id": "uniform_hermite_psd",
+      "status": "open_independent",
+      "deps": [
+        "theta_interval_coefficients",
+        "hermite_criterion"
+      ]
+    },
+    {
+      "id": "rh_independent",
+      "status": "open_independent",
+      "deps": [
+        "uniform_hermite_psd",
+        "xi_jensen"
+      ]
+    }
+  ],
+  "training": [
+    {
+      "claim": "Strict positive even uniformly log-concave Gaussian mixture, first Laguerre inequality, J(2,n) for n=0..2 and J(3,n) for n=0..1 imply J(4,0) hyperbolic",
+      "label": "false",
+      "witness": {
+        "c": "61/40",
+        "t": "2",
+        "quartic_discriminant": "-54707/47416320000"
+      }
+    },
+    {
+      "claim": "Leading principal minors nonnegative imply PSD without extra conditions",
+      "label": "false",
+      "witness": "diag(1,0,-1)"
+    },
+    {
+      "claim": "For any nonconstant real polynomial Hermite PSD iff all roots real",
+      "label": "classical_reference_and_derivation"
+    },
+    {
+      "claim": "A finite set of exact rational certificates implies RH",
+      "label": "false"
+    }
+  ],
+  "tests": {
+    "js": 3772,
+    "python": 12,
+    "graphRejected": 3
+  },
+  "ranking_policy": "Exact Hermite PSD as a finite verification gate for rational candidates only; not integrated into neural ranking. Actual Xi coefficient enclosures and uniform all-degree proof open."
+}
