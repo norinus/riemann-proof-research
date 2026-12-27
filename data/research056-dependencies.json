@@ -1,0 +1,125 @@
+{
+  "nodes": [
+    {
+      "id": "theta_modular",
+      "status": "classical_reference",
+      "deps": []
+    },
+    {
+      "id": "xi_cosine_kernel",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "theta_modular"
+      ]
+    },
+    {
+      "id": "fixedpoint_exp_pi",
+      "status": "derived_not_kernel_checked",
+      "deps": []
+    },
+    {
+      "id": "theta_tail",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "xi_cosine_kernel"
+      ]
+    },
+    {
+      "id": "simpson_error",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "xi_cosine_kernel",
+        "fixedpoint_exp_pi"
+      ]
+    },
+    {
+      "id": "gamma_intervals",
+      "status": "finite_certificate_executed",
+      "deps": [
+        "theta_tail",
+        "simpson_error"
+      ]
+    },
+    {
+      "id": "sign_alternation",
+      "status": "classical_reference_and_derivation",
+      "deps": []
+    },
+    {
+      "id": "finite_jensen",
+      "status": "finite_certificate_executed",
+      "deps": [
+        "gamma_intervals",
+        "sign_alternation"
+      ]
+    },
+    {
+      "id": "variance_equivalence",
+      "status": "derived_not_kernel_checked",
+      "deps": [
+        "xi_cosine_kernel"
+      ]
+    },
+    {
+      "id": "finite_variance",
+      "status": "finite_certificate_executed",
+      "deps": [
+        "gamma_intervals",
+        "variance_equivalence"
+      ]
+    },
+    {
+      "id": "uniform_variance",
+      "status": "open_independent",
+      "deps": [
+        "variance_equivalence"
+      ]
+    },
+    {
+      "id": "all_jensen",
+      "status": "open_independent",
+      "deps": [
+        "sign_alternation",
+        "xi_cosine_kernel"
+      ]
+    },
+    {
+      "id": "rh_independent",
+      "status": "open_independent",
+      "deps": [
+        "all_jensen"
+      ]
+    }
+  ],
+  "training": [
+    {
+      "claim": "A nonconstant degree d real polynomial with d+1 alternating strict signs at increasing real points has d distinct real roots",
+      "label": "classical_derivation"
+    },
+    {
+      "claim": "Positive even kernel moment log convexity alone proves gamma log concavity",
+      "label": "false_general_inference",
+      "reason": "Requires relative variance <= 2/(2n-1); positivity alone supplies a lower bound of zero, not this upper bound"
+    },
+    {
+      "claim": "Certification of d=2..4, n+d<=6 proves RH",
+      "label": "false"
+    },
+    {
+      "claim": "All quadratic Jensen inequalities imply RH",
+      "label": "not_established_not_a_valid_proof_step"
+    }
+  ],
+  "tests": {
+    "js_grids": [
+      256,
+      512
+    ],
+    "polynomials_each": 12,
+    "overlap": 7,
+    "python_fraction_signs": 46,
+    "python_variance": 5,
+    "graphRejected": 3
+  },
+  "ranking_policy": "Use strict interval sign alternation as sufficient finite real-root gate before Hermite PSD for interval coefficients. Prioritize unresolved uniform relative variance then higher orders; no neural training or integration."
+}
